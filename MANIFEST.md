@@ -23,15 +23,22 @@ sdist, so a public reader can obtain it from the release page.
 
 The distribution artifacts are
 `dist/faithcheck-0.1.0-py3-none-any.whl` and
-`dist/faithcheck-0.1.0.tar.gz`, to be built from the tagged commit
-and attached to the GitHub release at release time. Their SHA-256
-hashes are not printed in this in-tree version: they are recorded
-in the final release-asset manifest and in the project's
-validation record (a file kept outside this repository, alongside
-the release record), both regenerated after the tagged rebuild.
-Builds are not byte-reproducible (the archives embed build
-timestamps), so verification is against the retained artifact
-copies and the final manifest, not against a rebuild.
+`dist/faithcheck-0.1.0.tar.gz`, built from the tagged commit and
+attached to the GitHub release at release time:
+
+- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `309a5ea094528a370bb5570f296fa778efa4456987b844a1a1c01cc99665e04a`
+- `dist/faithcheck-0.1.0.tar.gz`: sha256 `211fe09270703fdf8f9475e142fb45648af5a5c1dd9fac4fdb3f0ebcedaed448`
+
+These bytes were rebuilt from the tagged commit (v0.1.0, commit
+f19fbe8bd0a668fe24523d51ae74b854d90502e1; the same hash is also
+recorded in the final release-asset manifest and in the validation
+record, a file kept outside this repository alongside the release
+record) and revalidated. `twine check` PASSED on both artifacts
+above. (In the tagged tree, this section names the artifacts
+without hashes and points to the final release-asset manifest;
+builds are not byte-reproducible because the archives embed build
+timestamps, so verification is against the retained artifact
+copies and the final manifest, not against a rebuild.)
 
 ## Source state
 
@@ -39,9 +46,10 @@ Three things are kept distinct in this manifest:
 
 - **The tagged source**: the source state the release will be
   built from. For this candidate, the validated tree has been
-  placed under git and tagged `v0.1.0`; the tagged commit is the
-  tagged source, and its hash is recorded in the final
-  release-asset manifest and in the validation record.
+  placed under git and tagged `v0.1.0`; the tagged commit
+  (f19fbe8bd0a668fe24523d51ae74b854d90502e1) is the tagged source,
+  and its hash is recorded in the final release-asset manifest and
+  in the validation record.
 - **The final manifest**: a separate file,
   FINAL-RELEASE-MANIFEST.md, generated against that commit after
   the rebuild, recording that commit's hash in the manifest
@@ -78,7 +86,7 @@ after each rebuild, and both are excluded from the sdist, so
 the artifacts are unaffected by their regeneration:
 
 - `README.md`: `81c828080c5451022d7aa251e585eff3d0f5ab285ca253645bf91d8f247cecc3`
-- `VALIDATION.md`: `d0dc3125590669435dcb1ebc0d087bbeadf97291c1db488c598fc709d9305534`
+- `VALIDATION.md`: `10dc2bbe983ffee4994c9706df84721bde08733887a93890607c8d74ad5a8a60`
 - `pyproject.toml`: `40a38aaa6aec0220b0d88073f82a1cbff161cc2a5d093d81c32b447bcf627f82`
 - `CITATION.cff`: `dafa6d1032d2b2dc95db3171ba039f9eaae5edafe4a6082496c38638e3becf62`
 - `LICENSE`: `80852837f4055588aa376aeee796e637755158c4dd25c5bfa575d10be1aedecb`
