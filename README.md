@@ -483,7 +483,9 @@ identical JSON. The suite does not measure detection accuracy or
 claim-splitting reliability. The RAGTruth benchmark script in
 `benchmarks/` (in the repository; not in the sdist) measures one
 thing: the end-task detection performance
-(response-level accuracy and balanced accuracy) of the shipped
+(response-level accuracy and balanced accuracy, with precision,
+recall, and F1 for the hallucinated class from the same counts)
+of the shipped
 pipeline as configured, default backend, default thresholds, and
 sentence-level splitting included as part of that pipeline. Its
 prediction rule, stated completely: a response is predicted
