@@ -11,6 +11,11 @@ Expected shapes:
 - ``example.inputs``: contexts under the key ``"contexts"``, ``"context"``,
   or ``"documents"`` — a string or list of context strings.
 
+The first non-empty value wins: an explicitly empty ``"output"``
+falls through to ``"answer"``, and an explicitly empty
+``"contexts"`` falls through to ``"context"`` and then
+``"documents"``.
+
 The returned ``"score"`` is faithcheck's faithfulness score — the
 fraction of the answer's claims judged supported. If the answer
 yields no claims, there is no fraction to report and ``"score"`` is

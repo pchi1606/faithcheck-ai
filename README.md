@@ -144,9 +144,8 @@ faithfulness check end to end and produced the documented quickstart
 result; (3) that download is unpinned, Hugging Face serves the
 current revision of that repository, and the downloaded model is
 cached locally. The built-in loading path offers no way to pin a
-revision: `model=` takes a plain repository name (a
-revision-qualified name is rejected by the loader) and `NLIScorer`
-has no revision argument. The revision Hugging Face served for the
+revision: `model=` takes a plain repository name, and neither it
+nor `NLIScorer` has a revision argument. The revision Hugging Face served for the
 default model on 2026-11-11, the same revision held in the local
 test cache, is `fa2804872c3b4bd748f38c0185cc85775361e735`. To pin a
 revision, construct the pipeline yourself with `revision=` and wrap
@@ -304,7 +303,8 @@ threshold customization exists only in the Python API
   winning passage, not a judgment about the context as a whole;
   (3) otherwise `uncertain`.
 - Bring your own scorer: any object with `score(premise, hypothesis)` returning
-  `{"entailment": float, "neutral": float, "contradiction": float}`.
+  `{"entailment": float, "neutral": float, "contradiction": float}`. The
+  faithfulness path requires all three keys.
   The 0.6 thresholds, the `supported_threshold` default and the
   fixed refuted threshold, are default, uncalibrated decision
   thresholds: calibrate them on your own data (see Limitations). They
@@ -327,7 +327,8 @@ threshold customization exists only in the Python API
   then a placeholder default, not a real passage.
 - Set the `FAITHCHECK_NLI_MODEL` environment variable to use a different
   Hugging Face NLI model. Precedence: an explicit `model=` argument beats
-  the environment variable, which beats the built-in default.
+  the environment variable, which beats the built-in default. The
+  environment variable is read once, when the package is imported.
 
 ## Integrations
 
@@ -336,7 +337,8 @@ threshold customization exists only in the Python API
   `(run, example) -> {"key", "score", "comment"}` that reads the
   answer from `run.outputs["output"]` (or `"answer"`) and the contexts
   from `example.inputs["contexts"]` (or `"context"`, or `"documents"`).
-  The
+  The first non-empty value wins: an explicitly empty answer or
+  contexts value is treated as absent. The
   `"score"` passes faithcheck's score through unchanged: `None` when
   the answer yields no claims.
 - **LlamaIndex:** `faithcheck.integrations.llamaindex.make_faithfulness_evaluator()`
@@ -355,7 +357,8 @@ threshold customization exists only in the Python API
   by default every claim must be supported for the result to pass.
 
 Reproducible benchmark evaluation scripts against RAGTruth are provided in
-the `benchmarks/` directory.
+the `benchmarks/` directory of the repository (not included in the
+sdist).
 
 ## Limitations
 
@@ -364,7 +367,8 @@ the `benchmarks/` directory.
   of contexts. Long inputs, exactly as the built-in backend behaves
   (verified 2026-11-11 with the default model on transformers 5.22.2;
   the constructed probe below is reproducible via
-  `benchmarks/long_input_probe.py`, while the first probe is a
+  `benchmarks/long_input_probe.py` (in the repository; not in the
+  sdist), while the first probe is a
   historical observation whose exact input is not retained):
   faithcheck configures no truncation, and neither does the transformers
   pipeline as called here, so in the two probes recorded below a
@@ -520,8 +524,10 @@ are rebuilt from that tagged commit and revalidated (test suite and
 that commit. No bytes built before the commit, including this
 candidate's, are the released bytes. The exact artifacts the release
 will comprise, the built wheel and sdist, with their SHA-256 hashes,
-are listed in that manifest, [MANIFEST.md](MANIFEST.md), in this
-repository.
+are listed in the final release-asset manifest, which will be
+attached to the GitHub release; [MANIFEST.md](MANIFEST.md) in this
+repository is the in-tree version of the manifest, not the final
+asset.
 
 ## License
 

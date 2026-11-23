@@ -4,8 +4,9 @@ This manifest names the exact, checkable set of artifacts the
 release record will retain for faithcheck 0.1.0: the built
 distribution files themselves (not hashes alone), the source state
 they were built from, the model revision tested, and the validation
-counts. It is regenerated after every rebuild that changes any
-listed hash. Nothing is released yet: no archive exists, and no DOI
+counts. This file, as it sits in the source tree, is the in-tree
+version of the manifest, not the final release-asset manifest. It
+is regenerated after every rebuild that changes any listed hash. Nothing is released yet: no archive exists, and no DOI
 exists or is claimed (see the README Citation section and
 VALIDATION.md's Preservation section for the planned archiving
 sequence). At release, the two distribution files below and a copy
@@ -17,16 +18,18 @@ manifest itself, will also be attached to the GitHub release as
 a release asset alongside the wheel and sdist, so a public reader
 can obtain it from the release page.
 
-## Distribution artifacts (built 2026-11-22 from the tagged commit)
+## Distribution artifacts
 
-- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `68d03732d7bde49167167f161b6ff46a87a2e7766b046085c0c18cea69df6f0d`
-- `dist/faithcheck-0.1.0.tar.gz`: sha256 `84189cc424d0077b3e8f88554881cebf8363eed7234d7daeb0bbebdf76690cb3`
-
-These bytes were rebuilt from the tagged commit (v0.1.0, commit
-bd161994cf3ccf3ad7f99c4a1bf1eb668e4de7d8; the same hash is also
-recorded in the final release-asset manifest and in the validation
-record) and revalidated. `twine check` PASSED on both
-artifacts above.
+The distribution artifacts are
+`dist/faithcheck-0.1.0-py3-none-any.whl` and
+`dist/faithcheck-0.1.0.tar.gz`, built from the tagged commit and
+attached to the GitHub release at release time. Their SHA-256
+hashes are not printed in this in-tree version: they are recorded
+in the final release-asset manifest and in the project's
+validation record, both regenerated after the tagged rebuild.
+Builds are not byte-reproducible (the archives embed build
+timestamps), so verification is against the retained artifact
+copies and the final manifest, not against a rebuild.
 
 ## Source state
 
@@ -34,12 +37,12 @@ Three things are kept distinct in this manifest:
 
 - **The tagged source**: the source state the release will be
   built from. For this candidate, the validated tree has been
-  placed under git and tagged `v0.1.0`; the tagged commit
-  (bd161994cf3ccf3ad7f99c4a1bf1eb668e4de7d8) is the tagged source,
-  and its hash is recorded in the final release-asset manifest and
-  in the validation record.
-- **The final manifest**: this file, regenerated against that
-  commit, recording that commit's hash in the manifest itself. It
+  placed under git and tagged `v0.1.0`; the tagged commit is the
+  tagged source, and its hash is recorded in the final
+  release-asset manifest and in the validation record.
+- **The final manifest**: a separate version of this file,
+  regenerated against that commit after the rebuild, recording
+  that commit's hash in the manifest itself. It
   will be attached to the GitHub release as a release asset
   alongside the wheel and sdist, and a copy will be held in the
   release record, so a public reader can obtain the final manifest
@@ -63,11 +66,10 @@ built before the commit, including the current candidate
 build's, are the released bytes.
 
 The tagged source exists for this candidate: the validated
-tree was committed and tagged `v0.1.0` on 2026-11-22. The
-distribution artifacts above were rebuilt from that tagged
-commit and revalidated the same day (test suite and
-`twine check`); the final release-asset manifest records
-those rebuilt bytes and the commit's hash. The per-file
+tree is committed and tagged `v0.1.0`; the distribution
+artifacts are rebuilt from that tagged commit and revalidated
+(test suite and `twine check`); the final release-asset
+manifest records those rebuilt bytes and the commit's hash. The per-file
 SHA-256 hashes below
 (paths relative to the repository root) identify the current
 files: every shipped source file matches the tagged commit
@@ -75,8 +77,8 @@ exactly; VALIDATION.md and this manifest are regenerated
 after each rebuild, and both are excluded from the sdist, so
 the artifacts are unaffected by their regeneration:
 
-- `README.md`: `27b647060afa5a5bb63f7c59922aba35dcfb189813ef26a13c5a966ad700e15f`
-- `VALIDATION.md`: `82a025af7f29c3a9087c6fdd29f2e36a924504be2aaa720447ac44ec733fc82f`
+- `README.md`: `8f99077e24c21397a91fb2dc0f325aa545abd3d04288d8c9b5bb0f91b46bd393`
+- `VALIDATION.md`: `a4d454ab6e147116683ef26d85fc76a52e78a682b94686759245cfc8dda99d43`
 - `pyproject.toml`: `40a38aaa6aec0220b0d88073f82a1cbff161cc2a5d093d81c32b447bcf627f82`
 - `CITATION.cff`: `dafa6d1032d2b2dc95db3171ba039f9eaae5edafe4a6082496c38638e3becf62`
 - `LICENSE`: `80852837f4055588aa376aeee796e637755158c4dd25c5bfa575d10be1aedecb`
@@ -88,7 +90,7 @@ the artifacts are unaffected by their regeneration:
 - `src/faithcheck/faithfulness.py`: `ced10e16ac4ae450fdf276d9e85c22cd1edea889a40646a17e019131895973a1`
 - `src/faithcheck/nli.py`: `fa20ffb76e5086aad257a99f8e7abeaa089548902c6fbacc124f9e2805468fcf`
 - `src/faithcheck/integrations/__init__.py`: `0b887ca77a9951cc95b796c0d611eb3ca18b7169ea9fd6d544e2bced91172263`
-- `src/faithcheck/integrations/langchain.py`: `16bb931763db8c138b1627300ab087256fdd63beb32291f6f8b9d5bb0acece6c`
+- `src/faithcheck/integrations/langchain.py`: `fdcc0e93d1ff6326d9a876113e01a8454c94c6066160bde323d7f1bbceb773e8`
 - `src/faithcheck/integrations/llamaindex.py`: `84b72c97570aaf430de49744ba582af7e7a79866a33cc1b57a4a87a50069551e`
 - `tests/__init__.py`: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
 - `tests/conftest.py`: `e1a046e4f21aa55c8a82c8aa848e27dd497b8ec9a207f9f0e5600d55ff70a87c`
