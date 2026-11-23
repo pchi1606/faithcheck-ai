@@ -19,12 +19,13 @@ can obtain it from the release page.
 
 ## Distribution artifacts (built 2026-11-22 from the tagged commit)
 
-- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `41cc68fc29f600704ea7a12ba4b279a22524b8a9bfe50657c2f4b40701d28044`
-- `dist/faithcheck-0.1.0.tar.gz`: sha256 `7cb362a0b722466b7b7288face6a8527ca5f398559df9b477be6108b07fb6c0d`
+- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `68d03732d7bde49167167f161b6ff46a87a2e7766b046085c0c18cea69df6f0d`
+- `dist/faithcheck-0.1.0.tar.gz`: sha256 `84189cc424d0077b3e8f88554881cebf8363eed7234d7daeb0bbebdf76690cb3`
 
-These bytes were rebuilt from the tagged commit (v0.1.0; its hash
-is recorded in the final release-asset manifest and in the
-validation record) and revalidated. `twine check` PASSED on both
+These bytes were rebuilt from the tagged commit (v0.1.0, commit
+bd161994cf3ccf3ad7f99c4a1bf1eb668e4de7d8; the same hash is also
+recorded in the final release-asset manifest and in the validation
+record) and revalidated. `twine check` PASSED on both
 artifacts above.
 
 ## Source state
@@ -33,9 +34,10 @@ Three things are kept distinct in this manifest:
 
 - **The tagged source**: the source state the release will be
   built from. For this candidate, the validated tree has been
-  placed under git and tagged `v0.1.0`; the tagged commit is the
-  tagged source, and its hash is recorded in the final
-  release-asset manifest and in the validation record.
+  placed under git and tagged `v0.1.0`; the tagged commit
+  (bd161994cf3ccf3ad7f99c4a1bf1eb668e4de7d8) is the tagged source,
+  and its hash is recorded in the final release-asset manifest and
+  in the validation record.
 - **The final manifest**: this file, regenerated against that
   commit, recording that commit's hash in the manifest itself. It
   will be attached to the GitHub release as a release asset
@@ -73,10 +75,10 @@ exactly; VALIDATION.md and this manifest are regenerated
 after each rebuild, and both are excluded from the sdist, so
 the artifacts are unaffected by their regeneration:
 
-- `README.md`: `d43f6cff9d3646b59bc72a0e1d04807ba2e5e0a9246ce4e8cfc5c5f761a75d90`
-- `VALIDATION.md`: `5784da4e4c8ee494a28fec13f4c941abba9a2bcfddb114d8e3741f02c49d8424`
+- `README.md`: `27b647060afa5a5bb63f7c59922aba35dcfb189813ef26a13c5a966ad700e15f`
+- `VALIDATION.md`: `82a025af7f29c3a9087c6fdd29f2e36a924504be2aaa720447ac44ec733fc82f`
 - `pyproject.toml`: `40a38aaa6aec0220b0d88073f82a1cbff161cc2a5d093d81c32b447bcf627f82`
-- `CITATION.cff`: `6857beb67fbd5c8793d2bbda2f26ef7e416a72ef5d20e2c0e334b2027d641308`
+- `CITATION.cff`: `dafa6d1032d2b2dc95db3171ba039f9eaae5edafe4a6082496c38638e3becf62`
 - `LICENSE`: `80852837f4055588aa376aeee796e637755158c4dd25c5bfa575d10be1aedecb`
 - `MANIFEST.in`: `993c0d683eb6aca4fb1c07c34db439f978a8aec14a04ba6dc43f8721ef2f53b1`
 - `src/faithcheck/__init__.py`: `d44b0f549d13a96e336449e2950cedf235db4e448a7fbc4db7687bdc30dcb167`

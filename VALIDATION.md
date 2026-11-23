@@ -20,8 +20,8 @@ performance.
 
 ## Distribution artifacts
 
-- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `41cc68fc29f600704ea7a12ba4b279a22524b8a9bfe50657c2f4b40701d28044`
-- `faithcheck-0.1.0.tar.gz`: sha256 `7cb362a0b722466b7b7288face6a8527ca5f398559df9b477be6108b07fb6c0d`
+- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `68d03732d7bde49167167f161b6ff46a87a2e7766b046085c0c18cea69df6f0d`
+- `faithcheck-0.1.0.tar.gz`: sha256 `84189cc424d0077b3e8f88554881cebf8363eed7234d7daeb0bbebdf76690cb3`
 
 ## Environments
 
@@ -99,7 +99,7 @@ FAITHCHECK_INSTALLED_CHECK=1 python -m pytest tests/
 - Wheel, framework package set: **29 passed**; origin:
   `.../fcint/lib/python3.12/site-packages/faithcheck/__init__.py`.
 - Sdist, base package set: **27 passed, 2 skipped**; origin:
-  `.../fc21sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
+  `.../fc22sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
 
 These gated runs were executed on 2026-11-22 against the artifacts
 whose hashes appear above (rebuilt from the tagged commit, below).
@@ -228,9 +228,10 @@ is reliable or meaningful.
 ## Preservation
 
 Nothing is released yet: no archive exists, and no DOI exists or is
-claimed. The preservation is planned, in this form: at release, the
-tagged source tree will be published as a GitHub release for
-v0.1.0. The built binaries, the wheel and sdist, will be retained
+claimed. For this candidate the tagged commit is
+bd161994cf3ccf3ad7f99c4a1bf1eb668e4de7d8. The preservation is
+planned, in this form: at release, the tagged source tree will be
+published as a GitHub release for v0.1.0. The built binaries, the wheel and sdist, will be retained
 as assets attached to that GitHub release and as copies in the
 author's retained release record. The final release-asset manifest,
 regenerated against the tagged commit, recording that commit's hash
