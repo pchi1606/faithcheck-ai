@@ -66,6 +66,8 @@ def self_consistency(generate_fn, n: int = 5, scorer=None, model: str | None = N
     property of the sample collection as a whole, not of any single
     sample.
     """
+    if n < 0:
+        raise ValueError(f"n must be non-negative, got {n}")
     samples = [generate_fn() for _ in range(n)]
     if scorer is None:
         from .nli import NLIScorer

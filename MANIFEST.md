@@ -1,4 +1,4 @@
-# Retention manifest: faithcheck 0.1.0 (current build, 2026-11-12)
+# Retention manifest: faithcheck 0.1.0 (current build, 2026-11-22)
 
 This manifest names the exact, checkable set of artifacts the
 release record will retain for faithcheck 0.1.0: the built
@@ -17,21 +17,25 @@ manifest itself, will also be attached to the GitHub release as
 a release asset alongside the wheel and sdist, so a public reader
 can obtain it from the release page.
 
-## Distribution artifacts (built 2026-11-12)
+## Distribution artifacts (candidate build, 2026-11-22)
 
-- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `e29385fcdfaf88c3d2b2ff0ce5106df6d1629d8f7511c3aec4c844f85ea3afc9`
-- `dist/faithcheck-0.1.0.tar.gz`: sha256 `7b162255a8646c97f41aa4b64b2c41e91630be027544b0c6a04314592da7e285`
+- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `c6242c4f40ea1be3fab6d984caba8c28f2902e3ca0b2074a6efc82672f95c77e`
+- `dist/faithcheck-0.1.0.tar.gz`: sha256 `8bcda1bf7d1c1f4afe86873bdab5471baea76cf1c267019a77451bce6b64d2e3`
 
-`twine check` PASSED on both artifacts.
+These are the candidate build's bytes. At release, the artifacts
+are rebuilt from the tagged commit and revalidated; the released
+bytes and their hashes are recorded in the final release-asset
+manifest. `twine check` PASSED on both artifacts above.
 
 ## Source state
 
 Three things are kept distinct in this manifest:
 
 - **The tagged source**: the source state the release will be
-  built from. At release, the validated tree will be placed under
-  git (initial commit) and tagged `v0.1.0`; that commit is the
-  tagged source.
+  built from. For this candidate, the validated tree has been
+  placed under git and tagged `v0.1.0`; the tagged commit is the
+  tagged source, and its hash is recorded in the final
+  release-asset manifest and in the validation record.
 - **The final manifest**: this file, regenerated against that
   commit, recording that commit's hash in the manifest itself. It
   will be attached to the GitHub release as a release asset
@@ -56,22 +60,30 @@ manifest records those rebuilt bytes and that commit. No bytes
 built before the commit, including the current candidate
 build's, are the released bytes.
 
-No tagged source exists yet: this tree is not yet under git, and
-no commit has been made. Until the release commit exists, the
-source state for this build is identified by the per-file
-SHA-256 hashes below (paths relative to the repository root):
+The tagged source exists for this candidate: the validated
+tree was committed and tagged `v0.1.0` on 2026-11-22. The
+distribution artifacts above are the candidate build of that
+date; at release they are rebuilt from the tagged commit and
+revalidated (test suite and `twine check`), and the rebuilt
+bytes and the commit's hash are recorded in the final
+release-asset manifest. The per-file SHA-256 hashes below
+(paths relative to the repository root) identify the current
+files: every shipped source file matches the tagged commit
+exactly; VALIDATION.md and this manifest are regenerated
+after each rebuild, and both are excluded from the sdist, so
+the artifacts are unaffected by their regeneration:
 
-- `README.md`: `c920407cfabbcbdbb14ff473367c76ede21923dd809f551bb2ab4f6fd2789efc`
-- `VALIDATION.md`: `488ac2cc64b98d09a30189d91008d9562906e9c78f119d7d69b59fafe8c47095`
+- `README.md`: `d43f6cff9d3646b59bc72a0e1d04807ba2e5e0a9246ce4e8cfc5c5f761a75d90`
+- `VALIDATION.md`: `f947c85243d7d6915d910c53bffaa5dbc2c2942f30cd3cf425c03b10a14df0b5`
 - `pyproject.toml`: `40a38aaa6aec0220b0d88073f82a1cbff161cc2a5d093d81c32b447bcf627f82`
 - `CITATION.cff`: `6857beb67fbd5c8793d2bbda2f26ef7e416a72ef5d20e2c0e334b2027d641308`
 - `LICENSE`: `80852837f4055588aa376aeee796e637755158c4dd25c5bfa575d10be1aedecb`
 - `MANIFEST.in`: `993c0d683eb6aca4fb1c07c34db439f978a8aec14a04ba6dc43f8721ef2f53b1`
 - `src/faithcheck/__init__.py`: `d44b0f549d13a96e336449e2950cedf235db4e448a7fbc4db7687bdc30dcb167`
 - `src/faithcheck/claims.py`: `4e71aa173a68399531d01dd3fe9a70fde628b5569c8006bb2ac0edfa6c6a0f9f`
-- `src/faithcheck/cli.py`: `00252d30aa910e8734bd78e71d0cc613698e5b9568f39d39418a14cccce7f9d2`
-- `src/faithcheck/consistency.py`: `bf26450f5f88f51bd584c584adfea8b19a9ba6e1a7e7e0faa8442c6c070b3cde`
-- `src/faithcheck/faithfulness.py`: `1172d853e2614624d951311270420de684a21bd93c76f431949b6eca0f6cc08c`
+- `src/faithcheck/cli.py`: `2bfe637b4fb56ba9d918bb81429d0d083bb4bd64141eb4cd9ff82ce61627993a`
+- `src/faithcheck/consistency.py`: `505df5f4bfb68c0dbf795be4e53c3fd243aac6622c4964429bd26cfdf4d57eac`
+- `src/faithcheck/faithfulness.py`: `ced10e16ac4ae450fdf276d9e85c22cd1edea889a40646a17e019131895973a1`
 - `src/faithcheck/nli.py`: `fa20ffb76e5086aad257a99f8e7abeaa089548902c6fbacc124f9e2805468fcf`
 - `src/faithcheck/integrations/__init__.py`: `0b887ca77a9951cc95b796c0d611eb3ca18b7169ea9fd6d544e2bced91172263`
 - `src/faithcheck/integrations/langchain.py`: `16bb931763db8c138b1627300ab087256fdd63beb32291f6f8b9d5bb0acece6c`
@@ -80,9 +92,9 @@ SHA-256 hashes below (paths relative to the repository root):
 - `tests/conftest.py`: `e1a046e4f21aa55c8a82c8aa848e27dd497b8ec9a207f9f0e5600d55ff70a87c`
 - `tests/stub.py`: `bd9e8ea8bdf3c55e6b5ab2626cf9948fd00afb7d4be7239487472c314f7fb53c`
 - `tests/test_claims.py`: `1d85531cc539db3ddee4866c7389816bb3c79d02bc775ad9b98ef2dec4bb9649`
-- `tests/test_cli.py`: `3095ec0ca2d01ddc93617af23ffacfdf5569d8c094adb928558cbf6fa3ec23f1`
-- `tests/test_consistency.py`: `56b1e1f27aa206db7d3c6eddf2b5830ac34620d52a6d76570afd9d5a3ac843ea`
-- `tests/test_faithfulness.py`: `3d8240ec1b9916d9dd96df622721304fe0df8754008ad6b2a9f2cc2fa079aa39`
+- `tests/test_cli.py`: `87841bf6018c8e8c635c66fcc194bfdd9eae438a9896d542a0daa8f0893301b3`
+- `tests/test_consistency.py`: `128fe35bb340caa2c4b9c65e8e36293cba3a48a8c89e751b69b46031bb9ef882`
+- `tests/test_faithfulness.py`: `c52d65126a5c44fb98cf23ab67ef67b586bca38617b6bfed4b8b496a0ac861ce`
 - `tests/test_integrations.py`: `4af2b8c2cdccd18dd15bfe93275d89dd8561f119838f5028e6105968a61e5992`
 - `benchmarks/long_input_probe.py`: `54e1660f41c3e399b793d8f485b5f8296d29893b01e5acd5dd2fa80ca4228754`
 - `benchmarks/ragtruth.py`: `3b4a804826c5dba7e81a45eea5570e57bb950d8951e1a02577895ff0421871cc`
@@ -100,13 +112,16 @@ on 2026-11-11).
 
 ## Validation counts for this build
 
-Test suite run against the installed wheel, Python 3.12.3:
+Test suite run against the installed artifacts, Python 3.12.3
+(gated import-isolation runs, 2026-11-22; see VALIDATION.md):
 
-- Framework environment (llama-index-core, langsmith installed):
-  **25 passed**.
-- Base environment (no framework packages): **23 passed,
+- Framework environment (llama-index-core, langsmith installed),
+  wheel: **25 passed**.
+- Base environment (no framework packages), wheel: **23 passed,
   2 skipped** (the LlamaIndex-wrapper tests skip when
   `llama-index-core` is not installed).
+- Base environment, sdist in a fresh environment: **23 passed,
+  2 skipped**.
 
 Full environments, commands, and results: VALIDATION.md.
 
@@ -129,10 +144,11 @@ the tagged commit, recording that commit's hash in the manifest
 itself, and authoritative for the released artifact hashes and
 commit linkage (see Source state above).
 
-The source commit is the initial git commit of the validated tree,
-created when the release is made (see Source state above); until it
-exists, the tree is identified by the per-file hashes in this
-manifest.
+The source commit is the git commit of the validated tree tagged
+`v0.1.0` (see Source state above); its hash is recorded in the
+final release-asset manifest and in the validation record. The
+per-file hashes in this manifest identify the current files, as
+described there.
 
 Rebuild rule: the README is the shipped long description, so any
 README edit changes the artifact hashes. Any rebuild after

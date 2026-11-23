@@ -51,6 +51,8 @@ def main(argv=None) -> None:
                             "text": c.text,
                             "verdict": c.verdict,
                             "entailment": c.entailment,
+                            "contradiction": c.contradiction,
+                            "best_context_index": c.best_context_index,
                         }
                         for c in report.claims
                     ],

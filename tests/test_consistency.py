@@ -1,3 +1,5 @@
+import pytest
+
 from faithcheck.consistency import self_consistency
 from .stub import StubScorer
 
@@ -54,6 +56,11 @@ def test_two_samples_score_is_a_measured_float():
     assert report.score == 0.375  # mean of the two ordered-pair entailments
     assert report.pair_count == 2  # 2 * 1 ordered pairs
     assert report.has_comparisons is True
+
+
+def test_negative_n_raises_value_error():
+    with pytest.raises(ValueError, match="non-negative"):
+        self_consistency(lambda: "Paris.", n=-1, scorer=StubScorer({}))
 
 
 def test_summary_no_comparison_renders_no_number():

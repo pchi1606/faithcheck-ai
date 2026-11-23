@@ -97,14 +97,16 @@ def check_faithfulness(
     results: list[ClaimResult] = []
     for claim in claims:
         best_entailment, best_contra, best_j = 0.0, 0.0, 0
+        scored = False
         for j, ctx in enumerate(contexts):
             s = scorer.score(ctx, claim.text)
-            if s["entailment"] > best_entailment:
+            if not scored or s["entailment"] > best_entailment:
                 best_entailment, best_contra, best_j = (
                     s["entailment"],
                     s["contradiction"],
                     j,
                 )
+                scored = True
         if best_entailment >= supported_threshold:
             verdict = "supported"
         elif best_contra >= REFUTED_THRESHOLD and best_contra > best_entailment:

@@ -33,6 +33,26 @@ def test_cli_empty_answer_text(monkeypatch, capsys):
     assert "0.0" not in out
 
 
+def test_cli_json_claims_include_contradiction_and_best_context_index(
+    monkeypatch, capsys
+):
+    _patch_scorer(monkeypatch)
+    main(
+        [
+            "--answer",
+            "The Eiffel Tower is in Paris.",
+            "--context",
+            "The Eiffel Tower stands in Paris.",
+            "--json",
+        ]
+    )
+    data = json.loads(capsys.readouterr().out)
+    assert len(data["claims"]) == 1
+    claim = data["claims"][0]
+    assert claim["contradiction"] == 0.05
+    assert claim["best_context_index"] == 0
+
+
 def test_cli_empty_answer_json_score_is_null(monkeypatch, capsys):
     _patch_scorer(monkeypatch)
     main(["--answer", "", "--context", "Some context.", "--json"])

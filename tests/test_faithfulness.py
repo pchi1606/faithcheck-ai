@@ -85,6 +85,44 @@ def test_pre_split_claims_list_used_verbatim():
     assert report.score == 1.0
 
 
+class _FullScorer:
+    """Scorer returning full entailment/contradiction dicts per premise."""
+
+    def __init__(self, scores):
+        self.scores = scores
+
+    def score(self, premise, hypothesis):
+        return self.scores[premise]
+
+
+def test_zero_entailment_high_contradiction_is_refuted():
+    scorer = _FullScorer(
+        {CTX: {"entailment": 0.0, "neutral": 0.0, "contradiction": 1.0}}
+    )
+    report = check_faithfulness(
+        "The Eiffel Tower is in Berlin.", CTX, scorer=scorer
+    )
+    assert report.claims[0].verdict == "refuted"
+    assert report.claims[0].contradiction == 1.0
+    assert report.claims[0].entailment == 0.0
+
+
+def test_zero_entailment_tie_first_context_wins():
+    ctx2 = "The Eiffel Tower is in Paris."
+    scorer = _FullScorer(
+        {
+            CTX: {"entailment": 0.0, "neutral": 0.1, "contradiction": 0.9},
+            ctx2: {"entailment": 0.0, "neutral": 0.9, "contradiction": 0.1},
+        }
+    )
+    report = check_faithfulness(
+        "The Eiffel Tower is in Berlin.", [CTX, ctx2], scorer=scorer
+    )
+    assert report.claims[0].verdict == "refuted"
+    assert report.claims[0].best_context_index == 0
+    assert report.claims[0].contradiction == 0.9
+
+
 def test_model_kwarg_selects_nli_model(monkeypatch):
     import faithcheck.nli as nli_module
 

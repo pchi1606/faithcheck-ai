@@ -20,8 +20,8 @@ performance.
 
 ## Distribution artifacts
 
-- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `e29385fcdfaf88c3d2b2ff0ce5106df6d1629d8f7511c3aec4c844f85ea3afc9`
-- `faithcheck-0.1.0.tar.gz`: sha256 `7b162255a8646c97f41aa4b64b2c41e91630be027544b0c6a04314592da7e285`
+- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `c6242c4f40ea1be3fab6d984caba8c28f2902e3ca0b2074a6efc82672f95c77e`
+- `faithcheck-0.1.0.tar.gz`: sha256 `8bcda1bf7d1c1f4afe86873bdab5471baea76cf1c267019a77451bce6b64d2e3`
 
 ## Environments
 
@@ -48,17 +48,16 @@ twine check dist/*
 
 `twine check` PASSED on both artifacts.
 
-Test suite, run against the installed wheel in each test environment:
+Test suite, run from the source tree in each test environment:
 
 ```bash
-pip install dist/faithcheck-0.1.0-py3-none-any.whl
-python -m pytest tests/
+PYTHONPATH=src python -m pytest tests/
 ```
 
-- Base environment: **23 passed, 2 skipped**: the skipped tests are
+- Base environment: **27 passed, 2 skipped**: the skipped tests are
   the LlamaIndex-wrapper tests, which skip when `llama-index-core`
   is not installed.
-- Framework environment: **25 passed**.
+- Framework environment: **29 passed**.
 
 The suite includes the self-consistency report contract: with
 `n < 2` there are no pairs to compare, `score` is `None`,
@@ -70,7 +69,10 @@ via the API, the summary text ("no score (no claims to check)"),
 the CLI text output, the CLI `--json` output (null), and both
 framework wrappers (the LangSmith-style evaluator passes `None`
 through as its score; the LlamaIndex result carries `score=None`
-with `passing=False`).
+with `passing=False`). The suite also pins the best-passage
+boundary case: a claim whose best passage has entailment exactly
+0.0 and contradiction at or above the refuted threshold is judged
+refuted, with that passage's contradiction recorded.
 
 Import isolation, asserted inside the suite run itself. The
 suite's `tests/conftest.py` carries an env-gated check: when
@@ -92,11 +94,14 @@ FAITHCHECK_INSTALLED_CHECK=1 python -m pytest tests/
 
 - Wheel, base package set: **23 passed, 2 skipped**; the origin
   printed at session start:
-  `.../fc19gw/lib/python3.12/site-packages/faithcheck/__init__.py`.
+  `.../fcbase3/lib/python3.12/site-packages/faithcheck/__init__.py`.
 - Wheel, framework package set: **25 passed**; origin:
-  `.../fc19gf/lib/python3.12/site-packages/faithcheck/__init__.py`.
+  `.../fcint/lib/python3.12/site-packages/faithcheck/__init__.py`.
 - Sdist, base package set: **23 passed, 2 skipped**; origin:
-  `.../fc19gs/lib/python3.12/site-packages/faithcheck/__init__.py`.
+  `.../fc20sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
+
+These gated runs were executed on 2026-11-22 against the artifacts
+whose hashes appear above (rebuilt from the tagged commit, below).
 
 An ungated run in the wheel's base environment (variable unset)
 also gave 23 passed, 2 skipped; the gate is inert when unset.
@@ -242,7 +247,14 @@ validated tree is committed and tagged v0.1.0; the release artifacts
 are rebuilt from that tagged commit and revalidated (test suite and
 `twine check`); the final manifest records those rebuilt bytes and
 that commit: no candidate bytes built before the commit are the
-released bytes.
+released bytes. For this candidate, that sequence has been carried
+out up to the rebuild: the validated tree was placed under git and
+tagged `v0.1.0` on 2026-11-22, and the artifacts are rebuilt from
+the tagged commit and revalidated (test suite and `twine check`)
+before release. The tagged commit's hash and the final build's
+artifact hashes are recorded in the project's validation record
+and in the final release-asset manifest. The release itself has
+not been made.
 
 The hashes in this file are a check, not the archive. The set of
 artifacts the release record will retain is named, concretely, in

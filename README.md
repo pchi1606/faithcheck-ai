@@ -11,8 +11,8 @@ self-consistency checks. Two tools in one package. The base package,
 sentence splitting plus scoring logic driven by a caller-supplied
 scorer, has no declared third-party dependencies in the base
 package; NLI scoring requires the
-optional `[nli]` extra (which adds `transformers` + `torch`, see
-Install):
+optional `[nli]` extra (which adds `transformers` + `torch` +
+`sentencepiece`, see Install):
 
 1. **Faithfulness checking**: split a generated answer into sentence-level
    claims and score each one against the retrieved context with natural
@@ -68,7 +68,9 @@ purpose-trained for the task outperform generic NLI models on that
 benchmark, in that setting: in the
 MiniCheck paper (Tang et al., EMNLP 2024, arXiv:2404.10774,
 Table 2), the purpose-trained
-MiniCheck-FT5 reaches 74.7 average balanced accuracy versus 61.4 for
+MiniCheck-FT5 (MiniCheck is a task-trained detector, as is
+LettuceDetect, a trained token-level detector) reaches 74.7
+average balanced accuracy versus 61.4 for
 FT5-ANLI-L, an ANLI-trained model of the same family, both figures
 are LLM-AggreFact averages across the benchmark's datasets,
 reported without per-dataset threshold tuning. Neither figure
@@ -131,7 +133,8 @@ range are untested.
 
 Network use, in three separate claims: (1) the base package has no
 declared third-party dependencies and makes no network calls; (2) with the
-`[nli]` extra (which pulls in `transformers` + `torch`), scoring runs
+`[nli]` extra (which pulls in `transformers` + `torch` +
+`sentencepiece`), scoring runs
 locally, offline, after a one-time download of the default NLI model,
 `cross-encoder/nli-deberta-v3-small` (≈568 MB of model weights, plus
 small tokenizer and configuration files), on first use, verified
@@ -158,6 +161,10 @@ use the network.
 
 Planned: the commands in this section apply after publication
 (see Install); nothing is published yet.
+
+The examples use the default NLI backend and need the standard
+`[nli]` install (see Install); with the minimal base install, pass
+your own scorer.
 
 ```python
 from faithcheck import check_faithfulness
@@ -229,6 +236,10 @@ faithcheck --answer "..." --context "..." --json   # machine-readable output
 faithcheck --answer "..." --context "..." --model "cross-encoder/nli-deberta-v3-base"
 ```
 
+Note: the CLI always uses the default thresholds; threshold
+customization exists only in the Python API (`supported_threshold`;
+the refuted threshold is fixed).
+
 ## API
 
 - `check_faithfulness(answer, contexts, scorer=None, supported_threshold=0.6, model=None)` →
@@ -265,7 +276,8 @@ faithcheck --answer "..." --context "..." --model "cross-encoder/nli-deberta-v3-
   returned lower entailment scores for some pairs. Agreement does not prove correctness: samples can
   agree and all be wrong. A score exists only when at least one pair
   was compared, which requires
-  `n ≥ 2`. With `n < 2` there is no pair to compare and the report's
+  `n ≥ 2`. `n` must be non-negative: a negative `n` raises
+  `ValueError`. With `n < 2` there is no pair to compare and the report's
   `score` is `None`, not a measured agreement and not a number:
   at `n = 1` the report holds the single drawn sample; at `n = 0` no
   samples are drawn at all and the report is empty. `summary()`
@@ -436,10 +448,10 @@ the self-consistency no-comparison
 contract (with `n < 2` the score is `None` and `pair_count` is 0),
 against a deterministic stub scorer.
 Results, stated separately for each environment: in the base
-environment the suite reports **23 passed and 2 skipped**, the
+environment the suite reports **27 passed and 2 skipped**, the
 LlamaIndex-wrapper tests skip when `llama-index-core` is not installed;
 with the optional framework packages installed, the suite reports
-**25 passed**. The artifact runs execute the suite from a copy of
+**29 passed**. The artifact runs execute the suite from a copy of
 `tests/` outside the source tree, with an env-gated check inside
 the suite itself (`tests/conftest.py`,
 `FAITHCHECK_INSTALLED_CHECK=1`) asserting at session start that
