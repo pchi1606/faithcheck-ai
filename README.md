@@ -97,7 +97,8 @@ with scoring that runs locally (see Install for the network details),
 and output kept as an inspectable per-claim record: each claim is
 scored against every context passage, its verdict is taken from the
 single passage with the highest entailment score for that claim, and
-the record names that passage (`best_context_index`). On that passage:
+the record names that passage (`best_context_index`). If two
+passages tie on entailment, the earliest passage wins. On that passage:
 verdicts are tested in the order given, with the default thresholds: a claim is `supported` when
 entailment ≥ 0.6, and `refuted` when contradiction ≥ 0.6 and greater
 than entailment, where `refuted` is a verdict local to that selected
@@ -328,7 +329,8 @@ threshold customization exists only in the Python API
 - Set the `FAITHCHECK_NLI_MODEL` environment variable to use a different
   Hugging Face NLI model. Precedence: an explicit `model=` argument beats
   the environment variable, which beats the built-in default. The
-  environment variable is read once, when the package is imported.
+  environment variable is read once, when the NLI backend module
+  (`faithcheck.nli`) is first imported, on first use.
 
 ## Integrations
 
@@ -337,8 +339,9 @@ threshold customization exists only in the Python API
   `(run, example) -> {"key", "score", "comment"}` that reads the
   answer from `run.outputs["output"]` (or `"answer"`) and the contexts
   from `example.inputs["contexts"]` (or `"context"`, or `"documents"`).
-  The first non-empty value wins: an explicitly empty answer or
-  contexts value is treated as absent. The
+  A missing value, an empty string, or an empty list is treated as
+  absent and the next key is tried; a whitespace-only string or a
+  list of empty strings counts as present. The
   `"score"` passes faithcheck's score through unchanged: `None` when
   the answer yields no claims.
 - **LlamaIndex:** `faithcheck.integrations.llamaindex.make_faithfulness_evaluator()`
@@ -412,7 +415,9 @@ sdist).
   NLI model may instead raise an error. Keep
   pairs short: pre-split long contexts into passages.
 - Claim splitting is sentence-based; abbreviations (e.g. "U.S.") can split
-  incorrectly. Pre-split critical claims yourself.
+  incorrectly, and a sentence beginning with a lower-case letter is
+  not recognised as a new sentence. Pre-split critical claims
+  yourself.
 - Claims are split and scored sentence by sentence, each on its own:
   a sentence whose support depends on neighboring sentences, through
   pronouns, ellipsis, or discourse connectives, is scored without
@@ -524,10 +529,11 @@ are rebuilt from that tagged commit and revalidated (test suite and
 that commit. No bytes built before the commit, including this
 candidate's, are the released bytes. The exact artifacts the release
 will comprise, the built wheel and sdist, with their SHA-256 hashes,
-are listed in the final release-asset manifest, which will be
-attached to the GitHub release; [MANIFEST.md](MANIFEST.md) in this
-repository is the in-tree version of the manifest, not the final
-asset.
+are listed in the final release-asset manifest
+(FINAL-RELEASE-MANIFEST.md), which is held in the author's release
+record and will be attached to the GitHub release;
+[MANIFEST.md](MANIFEST.md) in this repository is the in-tree
+retention manifest, a different file.
 
 ## License
 

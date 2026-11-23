@@ -20,17 +20,14 @@ performance.
 
 ## Distribution artifacts
 
-The distribution artifacts, rebuilt from the tagged commit on
-2026-11-22, are:
-
-- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `8af92f4f0ef2571aa19be1984bc62997972e0d12b9eea6f1fd929636730fe662`
-- `faithcheck-0.1.0.tar.gz`: sha256 `2f6ee9f7f581f0c8ad675f6958f30492d87a8417457bbf0b6f857b0616cd6256`
-
-(In the tagged tree, this section names the artifacts without
-hashes and points here and to the final release-asset manifest;
-builds are not byte-reproducible because the archives embed build
-timestamps, so verification is against the retained artifact
-copies and the final manifest, not against a rebuild.)
+The distribution artifacts are `faithcheck-0.1.0-py3-none-any.whl`
+and `faithcheck-0.1.0.tar.gz`. Their SHA-256 hashes are not printed
+in this in-tree version of the validation file: they are recorded
+in the final release-asset manifest and in the project's validation
+record, both regenerated after the tagged rebuild (see
+Preservation). Builds are not byte-reproducible (the archives
+embed build timestamps), so verification is against the retained
+artifact copies and the final manifest, not against a rebuild.
 
 ## Environments
 
@@ -111,7 +108,8 @@ FAITHCHECK_INSTALLED_CHECK=1 python -m pytest tests/
   `.../fc23sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
 
 These gated runs were executed on 2026-11-22 against the artifacts
-whose hashes appear above (rebuilt from the tagged commit, below).
+whose hashes are recorded in the final release-asset manifest
+(rebuilt from the tagged commit, below).
 
 An ungated run in the wheel's base environment (variable unset)
 also gave 27 passed, 2 skipped; the gate is inert when unset.
@@ -237,25 +235,25 @@ is reliable or meaningful.
 ## Preservation
 
 Nothing is released yet: no archive exists, and no DOI exists or is
-claimed. For this candidate the tagged commit is
-6e8e216a15f8aed9bababef1d42eb7994016cd7f; its hash is also
-recorded in the final release-asset manifest and in the project's
-validation record.
+claimed. The tagged commit's hash is recorded in the final
+release-asset manifest and in the project's validation record.
 The preservation is planned, in this form: at release, the tagged
 source tree will be published as a GitHub release for v0.1.0. The built binaries, the wheel and sdist, will be retained
 as assets attached to that GitHub release and as copies in the
-author's retained release record. The final release-asset manifest,
-regenerated against the tagged commit, recording that commit's hash
-in the manifest itself, and authoritative for the released artifact
-hashes and commit linkage, will likewise be attached to the GitHub
-release as a release asset, with a copy in the author's retained
-release record.
+author's retained release record. The final release-asset manifest
+(FINAL-RELEASE-MANIFEST.md), generated against the tagged commit
+after the rebuild, recording that commit's hash in the manifest
+itself, and authoritative for the released artifact hashes and
+commit linkage, is held in the author's retained release record
+and will likewise be attached to the GitHub release as a release
+asset.
 
-Two versions of the manifest are involved: the manifest inside the
-tagged source tree, and the final release-asset manifest. The final
-asset is regenerated against the tagged commit, records that
-commit's hash, and is authoritative for the released artifact hashes
-and the commit linkage. The final release-asset manifest will record the test counts and environments from validation of the rebuilt, tagged-commit artifacts. The release sequence is: the
+Two manifest files are involved: MANIFEST.md inside the tagged
+source tree, and the final release-asset manifest
+(FINAL-RELEASE-MANIFEST.md). The final asset is generated against
+the tagged commit after the rebuild, records that commit's hash,
+and is authoritative for the released artifact hashes and the
+commit linkage. The final release-asset manifest will record the test counts and environments from validation of the rebuilt, tagged-commit artifacts. The release sequence is: the
 validated tree is committed and tagged v0.1.0; the release artifacts
 are rebuilt from that tagged commit and revalidated (test suite and
 `twine check`); the final manifest records those rebuilt bytes and
@@ -269,9 +267,9 @@ artifact hashes are recorded in the project's validation record
 and in the final release-asset manifest. The release itself has
 not been made.
 
-The hashes in this file are a check, not the archive. The set of
+Hashes are a check, not the archive. The set of
 artifacts the release record will retain is named, concretely, in
-the retention manifest (`MANIFEST.md`, in this repository): the
+the final release-asset manifest (FINAL-RELEASE-MANIFEST.md): the
 built wheel and sdist files themselves with their full SHA-256
 hashes, the source state they were built from, the model revision
 tested, and the suite counts. At release, the artifacts and a copy
