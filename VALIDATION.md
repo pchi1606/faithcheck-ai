@@ -21,18 +21,14 @@ performance.
 
 ## Distribution artifacts
 
-The distribution artifacts, rebuilt from the tagged commit on
-2026-11-22, are:
-
-- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `309a5ea094528a370bb5570f296fa778efa4456987b844a1a1c01cc99665e04a`
-- `faithcheck-0.1.0.tar.gz`: sha256 `211fe09270703fdf8f9475e142fb45648af5a5c1dd9fac4fdb3f0ebcedaed448`
-
-(In the tagged tree, this section names the artifacts without
-hashes and points to the final release-asset manifest and the
-project's validation record; builds are not byte-reproducible
-because the archives embed build timestamps, so verification is
-against the retained artifact copies and the final manifest, not
-against a rebuild.)
+The distribution artifacts are `faithcheck-0.1.0-py3-none-any.whl`
+and `faithcheck-0.1.0.tar.gz`. Their SHA-256 hashes are not printed
+in this in-tree version of the validation file: they are recorded
+in the final release-asset manifest and in the project's validation
+record, both regenerated after the tagged rebuild (see
+Preservation). Builds are not byte-reproducible (the archives
+embed build timestamps), so verification is against the retained
+artifact copies and the final manifest, not against a rebuild.
 
 ## Environments
 
@@ -49,6 +45,13 @@ available on the validation machine (checked 2026-11-11), so the
 other versions in the declared range are untested.
 
 ## Commands and results
+
+The results in this section are the validation of the candidate
+build: this source state, validated before it is committed and
+tagged. The artifacts rebuilt from the tagged commit are
+revalidated with the same commands before release; those results
+are recorded in the final release-asset manifest and in the
+project's validation record.
 
 Build and metadata check:
 
@@ -92,8 +95,8 @@ suite's `tests/conftest.py` carries an env-gated check: when
 start that the imported `faithcheck` package resolves inside
 site-packages, i.e. that the run exercises an installed artifact,
 not the source tree, and prints the resolved path. With the
-variable unset, the check changes nothing about the run. For this
-build the suite was run gated, the variable set, a copied
+variable unset, the check changes nothing about the run. For each
+build the suite is run gated, the variable set, a copied
 `tests/` tree, the working directory outside the source tree,
 against fresh installs of each artifact:
 
@@ -109,14 +112,17 @@ FAITHCHECK_INSTALLED_CHECK=1 python -m pytest tests/
   `.../fcbase3/lib/python3.12/site-packages/faithcheck/__init__.py`.
 - Wheel, framework package set: **29 passed**; origin:
   `.../fcint/lib/python3.12/site-packages/faithcheck/__init__.py`.
-- Sdist, base package set: **27 passed, 2 skipped**; origin:
-  `.../fc25sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
+- Sdist, base package set: **27 passed, 2 skipped**; origin: a
+  fresh environment created from the sdist, the imported package
+  resolving inside that environment's site-packages.
 
-These gated runs were executed on 2026-11-22 against the artifacts
-whose hashes appear above (rebuilt from the tagged commit, below).
+The same gated runs are repeated against the artifacts rebuilt
+from the tagged commit before release; those results are recorded
+in the final release-asset manifest and in the project's
+validation record.
 
 An ungated run in the wheel's base environment (variable unset)
-also gave 27 passed, 2 skipped; the gate is inert when unset.
+also gives 27 passed, 2 skipped; the gate is inert when unset.
 
 Test suite, run against the installed sdist in a fresh environment
 (base package set, no framework packages):
@@ -239,11 +245,10 @@ is reliable or meaningful.
 ## Preservation
 
 Nothing is released yet: no archive exists, and no DOI exists or is
-claimed. For this candidate the tagged commit is
-f19fbe8bd0a668fe24523d51ae74b854d90502e1; its hash is also
-recorded in the final release-asset manifest and in the project's
-validation record (a file kept outside this repository, alongside
-the release record).
+claimed. The tagged commit's hash is recorded in the final
+release-asset manifest and in the project's validation record
+(a file kept outside this repository, alongside the release
+record).
 The preservation is planned, in this form: at release, the tagged
 source tree will be published as a GitHub release for v0.1.0. The built binaries, the wheel and sdist, will be retained
 as assets attached to that GitHub release and as copies in the
@@ -265,11 +270,12 @@ validated tree is committed and tagged v0.1.0; the release artifacts
 are rebuilt from that tagged commit and revalidated (test suite and
 `twine check`); the final manifest records those rebuilt bytes and
 that commit: no candidate bytes built before the commit are the
-released bytes. For this candidate, that sequence has been carried
-out up to the rebuild: the validated tree was placed under git and
-tagged `v0.1.0` on 2026-11-22, and the artifacts are rebuilt from
-the tagged commit and revalidated (test suite and `twine check`)
-before release. The tagged commit's hash and the final build's
+released bytes. For this candidate, the sequence stands at the
+tagging step: the validated tree was placed under git and tagged
+`v0.1.0` on 2026-11-22; the artifacts are then rebuilt from the
+tagged commit and revalidated (test suite and `twine check`)
+before release, and the final manifest records those rebuilt
+bytes and that commit. The tagged commit's hash and the final build's
 artifact hashes are recorded in the project's validation record
 and in the final release-asset manifest. The release itself has
 not been made.

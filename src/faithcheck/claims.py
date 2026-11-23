@@ -1,7 +1,10 @@
 """Split text into sentence-level claims for verification.
 
 Uses a regex splitter built only on the standard library. It handles the common cases well;
-known limitation: abbreviations like "U.S." or "e.g." may split incorrectly.
+known limitations: abbreviations like "U.S." or "e.g." may split incorrectly;
+a sentence beginning with a lower-case letter is not recognised as a new
+sentence; and a sentence whose terminal punctuation is followed by a
+closing quote, parenthesis, or bracket is not split from the next sentence.
 For critical use, pre-split your claims and pass them to
 ``check_faithfulness`` as a list of strings (used verbatim).
 """

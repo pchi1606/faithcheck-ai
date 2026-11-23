@@ -78,7 +78,8 @@ describes faithcheck: both are scores of document-grounding
 fact-checking systems on that benchmark, included to contextualize
 the method class faithcheck belongs to, not a like-for-like
 scoreboard for this package, and faithcheck publishes no accuracy
-figure of its own. The RAGTruth run in `benchmarks/`, when published,
+figure of its own. The RAGTruth run in `benchmarks/` (in the
+repository; not in the sdist), when published,
 measures the shipped pipeline's end-task detection performance as
 configured, on a 75-per-class balanced, successfully-processed
 stratified sample, figures describing that sample, not deployment
@@ -305,7 +306,8 @@ threshold customization exists only in the Python API
   (3) otherwise `uncertain`.
 - Bring your own scorer: any object with `score(premise, hypothesis)` returning
   `{"entailment": float, "neutral": float, "contradiction": float}`. The
-  faithfulness path requires all three keys.
+  faithfulness path reads the `entailment` and `contradiction`
+  keys; the consistency path reads `entailment` only.
   The 0.6 thresholds, the `supported_threshold` default and the
   fixed refuted threshold, are default, uncalibrated decision
   thresholds: calibrate them on your own data (see Limitations). They
@@ -417,8 +419,10 @@ sdist).
   pairs short: pre-split long contexts into passages.
 - Claim splitting is sentence-based; abbreviations (e.g. "U.S.") can split
   incorrectly, and a sentence beginning with a lower-case letter is
-  not recognised as a new sentence. Pre-split critical claims
-  yourself.
+  not recognised as a new sentence. A sentence whose terminal
+  punctuation is followed by a closing quote, parenthesis, or
+  bracket is likewise not split from the next sentence. Pre-split
+  critical claims yourself.
 - Claims are split and scored sentence by sentence, each on its own:
   a sentence whose support depends on neighboring sentences, through
   pronouns, ellipsis, or discourse connectives, is scored without
@@ -477,7 +481,8 @@ environments: the stub-scorer pipeline produces byte-identical output
 across runs, and two CLI runs with the real default model produced
 identical JSON. The suite does not measure detection accuracy or
 claim-splitting reliability. The RAGTruth benchmark script in
-`benchmarks/` measures one thing: the end-task detection performance
+`benchmarks/` (in the repository; not in the sdist) measures one
+thing: the end-task detection performance
 (response-level accuracy and balanced accuracy) of the shipped
 pipeline as configured, default backend, default thresholds, and
 sentence-level splitting included as part of that pipeline. Its
@@ -527,12 +532,14 @@ final release-asset manifest. The final release-asset manifest will record the t
 validated tree is committed and tagged v0.1.0; the release artifacts
 are rebuilt from that tagged commit and revalidated (test suite and
 `twine check`); the final manifest records those rebuilt bytes and
-that commit. No bytes built before the commit, including this
-candidate's, are the released bytes. The exact artifacts the release
+that commit. No bytes built before the commit are the released
+bytes. The exact artifacts the release
 will comprise, the built wheel and sdist, with their SHA-256 hashes,
 are listed in the final release-asset manifest
 (FINAL-RELEASE-MANIFEST.md), which is held in the author's release
-record and will be attached to the GitHub release;
+record and will be attached to the GitHub release; the PyPI
+uploads are the same bytes as the GitHub release assets, so the
+final manifest's hashes apply to both;
 [MANIFEST.md](MANIFEST.md) in this repository is the in-tree
 retention manifest, a different file.
 
