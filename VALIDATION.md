@@ -20,14 +20,17 @@ performance.
 
 ## Distribution artifacts
 
-The distribution artifacts are `faithcheck-0.1.0-py3-none-any.whl`
-and `faithcheck-0.1.0.tar.gz`. Their SHA-256 hashes are not printed
-in this in-tree version of the validation file: they are recorded
-in the final release-asset manifest and in the project's validation
-record, both regenerated after the tagged rebuild (see
-Preservation). Builds are not byte-reproducible (the archives
-embed build timestamps), so verification is against the retained
-artifact copies and the final manifest, not against a rebuild.
+The distribution artifacts, rebuilt from the tagged commit on
+2026-11-22, are:
+
+- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `8af92f4f0ef2571aa19be1984bc62997972e0d12b9eea6f1fd929636730fe662`
+- `faithcheck-0.1.0.tar.gz`: sha256 `2f6ee9f7f581f0c8ad675f6958f30492d87a8417457bbf0b6f857b0616cd6256`
+
+(In the tagged tree, this section names the artifacts without
+hashes and points here and to the final release-asset manifest;
+builds are not byte-reproducible because the archives embed build
+timestamps, so verification is against the retained artifact
+copies and the final manifest, not against a rebuild.)
 
 ## Environments
 
@@ -105,11 +108,10 @@ FAITHCHECK_INSTALLED_CHECK=1 python -m pytest tests/
 - Wheel, framework package set: **29 passed**; origin:
   `.../fcint/lib/python3.12/site-packages/faithcheck/__init__.py`.
 - Sdist, base package set: **27 passed, 2 skipped**; origin:
-  `.../fc22sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
+  `.../fc23sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
 
 These gated runs were executed on 2026-11-22 against the artifacts
-whose hashes are recorded in the final release-asset manifest
-(rebuilt from the tagged commit, below).
+whose hashes appear above (rebuilt from the tagged commit, below).
 
 An ungated run in the wheel's base environment (variable unset)
 also gave 27 passed, 2 skipped; the gate is inert when unset.
@@ -235,8 +237,10 @@ is reliable or meaningful.
 ## Preservation
 
 Nothing is released yet: no archive exists, and no DOI exists or is
-claimed. The tagged commit's hash is recorded in the final
-release-asset manifest and in the project's validation record.
+claimed. For this candidate the tagged commit is
+6e8e216a15f8aed9bababef1d42eb7994016cd7f; its hash is also
+recorded in the final release-asset manifest and in the project's
+validation record.
 The preservation is planned, in this form: at release, the tagged
 source tree will be published as a GitHub release for v0.1.0. The built binaries, the wheel and sdist, will be retained
 as assets attached to that GitHub release and as copies in the
