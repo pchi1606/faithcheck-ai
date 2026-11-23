@@ -314,10 +314,11 @@ threshold customization exists only in the Python API
   faithcheck applies no normalization, clamping, or validation to a
   custom scorer's values: they are compared against the thresholds
   exactly as returned, so out-of-range or otherwise invalid values
-  are the caller's responsibility. The
-  scorer is always called in one direction: premise = a context
-  passage, hypothesis = the claim. Boundary behavior, exactly as
-  coded: the `refuted` test is strict (contradiction must be
+  are the caller's responsibility. In this
+  faithfulness path the scorer is always called in one direction:
+  premise = a context passage, hypothesis = the claim. Boundary
+  behavior, exactly as coded: the `refuted` test is strict
+  (contradiction must be
   *greater than* entailment), so a tie never yields `refuted`: if
   entailment is also ≥ 0.6 the earlier `supported` test fires first,
   otherwise the claim is `uncertain`. An empty answer, or a claim

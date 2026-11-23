@@ -23,21 +23,15 @@ sdist, so a public reader can obtain it from the release page.
 
 The distribution artifacts are
 `dist/faithcheck-0.1.0-py3-none-any.whl` and
-`dist/faithcheck-0.1.0.tar.gz`, built from the tagged commit and
-attached to the GitHub release at release time:
-
-- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `dd831a30c79d280680291949ac6cf248c7f14bf7a1fe2783fefb125f3316da2d`
-- `dist/faithcheck-0.1.0.tar.gz`: sha256 `de062ed91443125ae89b5196634a8bc473e631fcfdca99fcff5d74b5ab6513bd`
-
-These bytes were rebuilt from the tagged commit (v0.1.0, commit
-c1112a89f1790add051ce1b689c7dfb0c587f24b; the same hash is also
-recorded in the final release-asset manifest and in the validation
-record) and revalidated. `twine check` PASSED on both artifacts
-above. (In the tagged tree, this section names the artifacts
-without hashes and points to the final release-asset manifest;
-builds are not byte-reproducible because the archives embed build
-timestamps, so verification is against the retained artifact
-copies and the final manifest, not against a rebuild.)
+`dist/faithcheck-0.1.0.tar.gz`, to be built from the tagged commit
+and attached to the GitHub release at release time. Their SHA-256
+hashes are not printed in this in-tree version: they are recorded
+in the final release-asset manifest and in the project's
+validation record (a file kept outside this repository, alongside
+the release record), both regenerated after the tagged rebuild.
+Builds are not byte-reproducible (the archives embed build
+timestamps), so verification is against the retained artifact
+copies and the final manifest, not against a rebuild.
 
 ## Source state
 
@@ -45,10 +39,9 @@ Three things are kept distinct in this manifest:
 
 - **The tagged source**: the source state the release will be
   built from. For this candidate, the validated tree has been
-  placed under git and tagged `v0.1.0`; the tagged commit
-  (c1112a89f1790add051ce1b689c7dfb0c587f24b) is the tagged source,
-  and its hash is recorded in the final release-asset manifest and
-  in the validation record.
+  placed under git and tagged `v0.1.0`; the tagged commit is the
+  tagged source, and its hash is recorded in the final
+  release-asset manifest and in the validation record.
 - **The final manifest**: a separate file,
   FINAL-RELEASE-MANIFEST.md, generated against that commit after
   the rebuild, recording that commit's hash in the manifest
@@ -70,8 +63,7 @@ Release sequence: the validated tree is committed and tagged
 `v0.1.0`; the wheel and sdist are rebuilt from that tagged commit
 and revalidated (test suite and `twine check`); the final
 manifest records those rebuilt bytes and that commit. No bytes
-built before the commit, including the current candidate
-build's, are the released bytes.
+built before the commit are the released bytes.
 
 The tagged source exists for this candidate: the validated
 tree is committed and tagged `v0.1.0`; the distribution
@@ -85,8 +77,8 @@ exactly; VALIDATION.md and this manifest are regenerated
 after each rebuild, and both are excluded from the sdist, so
 the artifacts are unaffected by their regeneration:
 
-- `README.md`: `302f24b5ae4088c2f0d2c6bf852502aa27865adb9e585a5064c6f94b282d0c13`
-- `VALIDATION.md`: `15d9d7f8b65df408acadd6cefbe580c7e9e2c2cd3bb14329624503793413f201`
+- `README.md`: `81c828080c5451022d7aa251e585eff3d0f5ab285ca253645bf91d8f247cecc3`
+- `VALIDATION.md`: `d0dc3125590669435dcb1ebc0d087bbeadf97291c1db488c598fc709d9305534`
 - `pyproject.toml`: `40a38aaa6aec0220b0d88073f82a1cbff161cc2a5d093d81c32b447bcf627f82`
 - `CITATION.cff`: `dafa6d1032d2b2dc95db3171ba039f9eaae5edafe4a6082496c38638e3becf62`
 - `LICENSE`: `80852837f4055588aa376aeee796e637755158c4dd25c5bfa575d10be1aedecb`
@@ -168,4 +160,5 @@ README edit changes the artifact hashes. Any rebuild after
 validation, for that reason or any other, re-runs the test suite
 and `twine check` and regenerates this manifest before release. The
 artifacts retained at release will be the release build's wheel, the
-release build's sdist, and this manifest.
+release build's sdist, and the final release-asset manifest
+(FINAL-RELEASE-MANIFEST.md).
