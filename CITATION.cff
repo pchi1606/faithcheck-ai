@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: faithcheck
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - family-names: Rangaraju
+    given-names: Prabhu
+    orcid: "https://orcid.org/0009-0009-1861-1401"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/pchi1606/faithcheck"
+url: "https://pypi.org/project/faithcheck/"
+keywords:
+  - large language models
+  - hallucination screening
+  - retrieval-augmented generation
+  - faithfulness evaluation
