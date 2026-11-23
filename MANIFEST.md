@@ -17,15 +17,15 @@ manifest itself, will also be attached to the GitHub release as
 a release asset alongside the wheel and sdist, so a public reader
 can obtain it from the release page.
 
-## Distribution artifacts (candidate build, 2026-11-22)
+## Distribution artifacts (built 2026-11-22 from the tagged commit)
 
-- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `c6242c4f40ea1be3fab6d984caba8c28f2902e3ca0b2074a6efc82672f95c77e`
-- `dist/faithcheck-0.1.0.tar.gz`: sha256 `8bcda1bf7d1c1f4afe86873bdab5471baea76cf1c267019a77451bce6b64d2e3`
+- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `41cc68fc29f600704ea7a12ba4b279a22524b8a9bfe50657c2f4b40701d28044`
+- `dist/faithcheck-0.1.0.tar.gz`: sha256 `7cb362a0b722466b7b7288face6a8527ca5f398559df9b477be6108b07fb6c0d`
 
-These are the candidate build's bytes. At release, the artifacts
-are rebuilt from the tagged commit and revalidated; the released
-bytes and their hashes are recorded in the final release-asset
-manifest. `twine check` PASSED on both artifacts above.
+These bytes were rebuilt from the tagged commit (v0.1.0; its hash
+is recorded in the final release-asset manifest and in the
+validation record) and revalidated. `twine check` PASSED on both
+artifacts above.
 
 ## Source state
 
@@ -62,11 +62,11 @@ build's, are the released bytes.
 
 The tagged source exists for this candidate: the validated
 tree was committed and tagged `v0.1.0` on 2026-11-22. The
-distribution artifacts above are the candidate build of that
-date; at release they are rebuilt from the tagged commit and
-revalidated (test suite and `twine check`), and the rebuilt
-bytes and the commit's hash are recorded in the final
-release-asset manifest. The per-file SHA-256 hashes below
+distribution artifacts above were rebuilt from that tagged
+commit and revalidated the same day (test suite and
+`twine check`); the final release-asset manifest records
+those rebuilt bytes and the commit's hash. The per-file
+SHA-256 hashes below
 (paths relative to the repository root) identify the current
 files: every shipped source file matches the tagged commit
 exactly; VALIDATION.md and this manifest are regenerated
@@ -74,7 +74,7 @@ after each rebuild, and both are excluded from the sdist, so
 the artifacts are unaffected by their regeneration:
 
 - `README.md`: `d43f6cff9d3646b59bc72a0e1d04807ba2e5e0a9246ce4e8cfc5c5f761a75d90`
-- `VALIDATION.md`: `f947c85243d7d6915d910c53bffaa5dbc2c2942f30cd3cf425c03b10a14df0b5`
+- `VALIDATION.md`: `5784da4e4c8ee494a28fec13f4c941abba9a2bcfddb114d8e3741f02c49d8424`
 - `pyproject.toml`: `40a38aaa6aec0220b0d88073f82a1cbff161cc2a5d093d81c32b447bcf627f82`
 - `CITATION.cff`: `6857beb67fbd5c8793d2bbda2f26ef7e416a72ef5d20e2c0e334b2027d641308`
 - `LICENSE`: `80852837f4055588aa376aeee796e637755158c4dd25c5bfa575d10be1aedecb`
@@ -116,11 +116,11 @@ Test suite run against the installed artifacts, Python 3.12.3
 (gated import-isolation runs, 2026-11-22; see VALIDATION.md):
 
 - Framework environment (llama-index-core, langsmith installed),
-  wheel: **25 passed**.
-- Base environment (no framework packages), wheel: **23 passed,
+  wheel: **29 passed**.
+- Base environment (no framework packages), wheel: **27 passed,
   2 skipped** (the LlamaIndex-wrapper tests skip when
   `llama-index-core` is not installed).
-- Base environment, sdist in a fresh environment: **23 passed,
+- Base environment, sdist in a fresh environment: **27 passed,
   2 skipped**.
 
 Full environments, commands, and results: VALIDATION.md.

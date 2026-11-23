@@ -236,14 +236,18 @@ faithcheck --answer "..." --context "..." --json   # machine-readable output
 faithcheck --answer "..." --context "..." --model "cross-encoder/nli-deberta-v3-base"
 ```
 
-Note: the CLI always uses the default thresholds; threshold
-customization exists only in the Python API (`supported_threshold`;
-the refuted threshold is fixed).
+Note: the CLI covers faithfulness checking only; self-consistency
+needs a caller-supplied generator and is available through the Python
+API (`self_consistency`). The CLI always uses the default thresholds;
+threshold customization exists only in the Python API
+(`supported_threshold`; the refuted threshold is fixed).
 
 ## API
 
 - `check_faithfulness(answer, contexts, scorer=None, supported_threshold=0.6, model=None)` →
-  `answer` may also be a list of pre-split claims (used verbatim). `model=` selects the Hugging Face NLI model directly;
+  `answer` may also be a list of pre-split claims (used verbatim); a
+  claim's `index` is its position in that list, so blank entries yield
+  no claim but keep their position. `model=` selects the Hugging Face NLI model directly;
   the environment variable below or a custom `scorer` are the alternatives.
   `FaithfulnessReport(score, mean_entailment, claims)`. The aggregates
   are exactly: the faithfulness `score` is the fraction of the answer's
@@ -329,8 +333,10 @@ the refuted threshold is fixed).
 
 - **LangChain / LangSmith:** `faithcheck.integrations.langchain.faithfulness_evaluator()`
   returns a LangSmith-style custom evaluator, a callable
-  `(run, example) -> {"key", "score", "comment"}` that reads
-  `run.outputs["output"]` and `example.inputs["contexts"]`. The
+  `(run, example) -> {"key", "score", "comment"}` that reads the
+  answer from `run.outputs["output"]` (or `"answer"`) and the contexts
+  from `example.inputs["contexts"]` (or `"context"`, or `"documents"`).
+  The
   `"score"` passes faithcheck's score through unchanged: `None` when
   the answer yields no claims.
 - **LlamaIndex:** `faithcheck.integrations.llamaindex.make_faithfulness_evaluator()`

@@ -20,8 +20,8 @@ performance.
 
 ## Distribution artifacts
 
-- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `c6242c4f40ea1be3fab6d984caba8c28f2902e3ca0b2074a6efc82672f95c77e`
-- `faithcheck-0.1.0.tar.gz`: sha256 `8bcda1bf7d1c1f4afe86873bdab5471baea76cf1c267019a77451bce6b64d2e3`
+- `faithcheck-0.1.0-py3-none-any.whl`: sha256 `41cc68fc29f600704ea7a12ba4b279a22524b8a9bfe50657c2f4b40701d28044`
+- `faithcheck-0.1.0.tar.gz`: sha256 `7cb362a0b722466b7b7288face6a8527ca5f398559df9b477be6108b07fb6c0d`
 
 ## Environments
 
@@ -48,10 +48,11 @@ twine check dist/*
 
 `twine check` PASSED on both artifacts.
 
-Test suite, run from the source tree in each test environment:
+Test suite, run against the installed wheel in each test environment:
 
 ```bash
-PYTHONPATH=src python -m pytest tests/
+pip install dist/faithcheck-0.1.0-py3-none-any.whl
+python -m pytest tests/
 ```
 
 - Base environment: **27 passed, 2 skipped**: the skipped tests are
@@ -92,19 +93,19 @@ cd <outside-tree directory>
 FAITHCHECK_INSTALLED_CHECK=1 python -m pytest tests/
 ```
 
-- Wheel, base package set: **23 passed, 2 skipped**; the origin
+- Wheel, base package set: **27 passed, 2 skipped**; the origin
   printed at session start:
   `.../fcbase3/lib/python3.12/site-packages/faithcheck/__init__.py`.
-- Wheel, framework package set: **25 passed**; origin:
+- Wheel, framework package set: **29 passed**; origin:
   `.../fcint/lib/python3.12/site-packages/faithcheck/__init__.py`.
-- Sdist, base package set: **23 passed, 2 skipped**; origin:
-  `.../fc20sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
+- Sdist, base package set: **27 passed, 2 skipped**; origin:
+  `.../fc21sdist/lib/python3.12/site-packages/faithcheck/__init__.py`.
 
 These gated runs were executed on 2026-11-22 against the artifacts
 whose hashes appear above (rebuilt from the tagged commit, below).
 
 An ungated run in the wheel's base environment (variable unset)
-also gave 23 passed, 2 skipped; the gate is inert when unset.
+also gave 27 passed, 2 skipped; the gate is inert when unset.
 
 Test suite, run against the installed sdist in a fresh environment
 (base package set, no framework packages):
@@ -114,7 +115,7 @@ pip install dist/faithcheck-0.1.0.tar.gz
 python -m pytest tests/
 ```
 
-- Sdist environment: **23 passed, 2 skipped**: the same two
+- Sdist environment: **27 passed, 2 skipped**: the same two
   LlamaIndex-wrapper skips as the base environment. The sdist is
   also covered by a gated import-isolation run (see the
   import-isolation section above), so both artifacts, wheel and
