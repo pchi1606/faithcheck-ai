@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: faithcheck
+title: faithcheck-ai
 message: "If you use this software, please cite it as below."
 type: software
 authors:
@@ -8,10 +8,10 @@ authors:
     orcid: "https://orcid.org/0009-0009-1861-1401"
 version: 0.1.0
 license: MIT
-repository-code: "https://github.com/pchi1606/faithcheck"
-url: "https://github.com/pchi1606/faithcheck"
+repository-code: "https://github.com/pchi1606/faithcheck-ai"
+url: "https://github.com/pchi1606/faithcheck-ai"
 keywords:
   - large language models
   - hallucination screening
-  - retrieval-augmented generation
+  - retrieval augmented generation
   - faithfulness evaluation

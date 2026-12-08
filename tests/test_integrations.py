@@ -1,7 +1,7 @@
 from types import SimpleNamespace
 
 from .stub import StubScorer
-from faithcheck.integrations.langchain import faithfulness_evaluator
+from faithcheckai.integrations.langchain import faithfulness_evaluator
 
 CTX = "The Eiffel Tower stands in Paris and opened in 1889."
 
@@ -40,7 +40,7 @@ def test_llamaindex_evaluator_when_installed():
     import pytest
 
     pytest.importorskip("llama_index.core")
-    from faithcheck.integrations.llamaindex import make_faithfulness_evaluator
+    from faithcheckai.integrations.llamaindex import make_faithfulness_evaluator
 
     scorer = StubScorer({(CTX, "The Eiffel Tower is in Paris."): 0.95})
     ev = make_faithfulness_evaluator(scorer=scorer)
@@ -53,7 +53,7 @@ def test_llamaindex_evaluator_empty_response_score_is_none():
     import pytest
 
     pytest.importorskip("llama_index.core")
-    from faithcheck.integrations.llamaindex import make_faithfulness_evaluator
+    from faithcheckai.integrations.llamaindex import make_faithfulness_evaluator
 
     ev = make_faithfulness_evaluator(scorer=StubScorer({}))
     result = ev.evaluate(response="", contexts=[CTX])

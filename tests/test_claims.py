@@ -1,4 +1,4 @@
-from faithcheck.claims import split_claims
+from faithcheckai.claims import split_claims
 
 
 def test_splits_sentences():

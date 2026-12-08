@@ -1,177 +1,87 @@
-# Retention manifest: faithcheck 0.1.0 (current build, 2026-11-22)
+# Retention manifest: faithcheck-ai 0.1.0 (release build, 2026-12-07)
 
-This manifest names the exact, checkable set of artifacts the
-release record will retain for faithcheck 0.1.0: the built
-distribution files themselves (not hashes alone), the source state
-they were built from, the model revision tested, and the validation
-counts. This file, as it sits in the source tree, is the in-tree
-version of the manifest, not the final release-asset manifest. It
-is regenerated after every rebuild that changes any listed hash. Nothing is released yet: no archive exists, and no DOI
-exists or is claimed (see the README Citation section and
-VALIDATION.md's Preservation section for the planned archiving
-sequence). At release, the two distribution files below and the
-final release-asset manifest will go into the release record
-alongside the artifacts, so the released bytes can be re-verified
-or re-supplied from the record. The final release-asset manifest
-is a separate file, FINAL-RELEASE-MANIFEST.md, generated against
-the tagged release commit after the rebuild, with that commit's
-hash recorded in the manifest itself; it will also be attached to
-the GitHub release as a release asset alongside the wheel and
-sdist, so a public reader can obtain it from the release page.
+This file lists the complete contents of the faithcheck-ai
+0.1.0 release tree, the tree the release artifacts in the
+author's release record were built from, with a SHA-256 for
+every retained file. It ships in the project repository. It is
+not a distribution artifact: MANIFEST.in does not include it in
+the sdist, so it names the artifacts built from the tree without
+sitting inside them.
 
-## Distribution artifacts
+Artifact identity: the release artifacts were built from this
+tree on 2026-12-07 in the release prep commissioned that day.
+The tree stands in the author's repository as a working tree
+over the November 2026 history (HEAD 4a69a82); the prep made no
+commit and no tag, and the commit and tag step of the release
+sequence belongs to the release step itself, on the author's go
+ahead, after which the final release asset manifest
+(FINAL-RELEASE-MANIFEST.md, held in the author's release
+record) is generated against the tagged commit. The
+distribution artifacts built from this tree in the prep are:
 
-The distribution artifacts are
-`dist/faithcheck-0.1.0-py3-none-any.whl` and
-`dist/faithcheck-0.1.0.tar.gz`, built from the tagged commit and
-attached to the GitHub release at release time:
+- `faithcheck_ai-0.1.0-py3-none-any.whl`: sha256 `e279a3e6eb61ed11f77f105a2eefd69b0386b0032bc40102a1789ad7888b87d3`
+- `faithcheck_ai-0.1.0.tar.gz`: sha256 `a461ebc40e12c775b9ccda71ae66fe9f241c041e11293057bf0109b5d969911f`
 
-- `dist/faithcheck-0.1.0-py3-none-any.whl`: sha256 `4ad8e502c6c519b78f647feba2fe3c45d48c4b9ee41f96af1c9ced638d8788cf`
-- `dist/faithcheck-0.1.0.tar.gz`: sha256 `4866176d54a626ec78d24610e59d6196b607337e589ca8c052205989fd1bc5c5`
+Builds are not byte reproducible (the archives embed build
+timestamps), so the retained artifact copies in the author's
+release record are the bytes of record; this manifest binds
+those artifacts to the tree below.
 
-These bytes were rebuilt from the tagged commit (v0.1.0, commit
-1fedf2f959b0ee01f72fc2eab245ef7d2706e695; the same hash is also
-recorded in the final release-asset manifest and in the validation
-record, a file kept outside this repository alongside the release
-record) and revalidated. `twine check` PASSED on both artifacts
-above. (In the tagged tree, this section names the artifacts
-without hashes and points to the final release-asset manifest;
-builds are not byte-reproducible because the archives embed build
-timestamps, so verification is against the retained artifact
-copies and the final manifest, not against a rebuild.)
+## File inventory (the release tree)
 
-## Source state
+| File | SHA-256 |
+|---|---|
+| `CITATION.cff` | 88bb6c80e5ea817c048c9dd97123613b2679c491798a368540ecf017afa4b090 |
+| `LICENSE` | 80852837f4055588aa376aeee796e637755158c4dd25c5bfa575d10be1aedecb |
+| `MANIFEST.in` | 993c0d683eb6aca4fb1c07c34db439f978a8aec14a04ba6dc43f8721ef2f53b1 |
+| `README.md` | 2d1ba10ad44d7073506cf7fbc7b0fd52373a9e420f690218e10a067f30ecd646 |
+| `VALIDATION.md` | 707be0ed9218dfe9bd08081d9fdf9ddca7958a35f31a19c9c2867d3ec036a81a |
+| `benchmarks/long_input_probe.py` | 1bc530aaf5876a5ef0e6bba064c3d1325ef8ec062f977032c21b4e24086afdff |
+| `benchmarks/ragtruth.py` | 17ef6a6e5c397511f0b7c037d1dd616e6c1e32f178c3e17a5eecff9a70535356 |
+| `benchmarks/results/RUN-NOTE-2026-11-22.md` | f2e732b165f545412ffcb51b073ee580c4b0d372a4e0fcf7aca1fde4246715fc |
+| `pyproject.toml` | c5a85894ab6f84f8322e93b3648a005a0eb565f1e16facb7560ebb2256f18439 |
+| `src/faithcheck_ai.egg-info/PKG-INFO` | 92074256984d430b47ed92a8ad24cd9f60f15780d586c21539b477e88d806b42 |
+| `src/faithcheck_ai.egg-info/SOURCES.txt` | be75a40f2d99085e2f0a7f7c25a512b610ba08de2c2ef69285bca419795b024b |
+| `src/faithcheck_ai.egg-info/dependency_links.txt` | 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b |
+| `src/faithcheck_ai.egg-info/entry_points.txt` | dacb92e1f480ead501dbc751e85d7929992990b2b073bda764bbd497b35256f9 |
+| `src/faithcheck_ai.egg-info/requires.txt` | 9fa9312ebdc5daf64bf75e0c47046841d96f2a3fb51e07c97ef2dbac4fc266ae |
+| `src/faithcheck_ai.egg-info/top_level.txt` | 23529a66e44189822b44fb62739efab3ed3820d7dd2fa6936de137c93475f56f |
+| `src/faithcheckai/__init__.py` | 6beb8dd02c3087dccc367453ce44f9c216917d79a802f85a9129d4c7affbf671 |
+| `src/faithcheckai/claims.py` | e0e9eacbb7f8a0317b06b1ca8f177e3428cd748fc8fee11807cf736f32706703 |
+| `src/faithcheckai/cli.py` | 8346c9384d83b01f79906d9f61bc8f77d871a68c763b1c170e26dd7170b372ae |
+| `src/faithcheckai/consistency.py` | eae3931fc6c1968dd22f0aa92c960b0861ce3c6b34124e5e20eff8513b569efc |
+| `src/faithcheckai/faithfulness.py` | 85efbc20dc1fb4030ef7cd3c8a445ead67b0ad94c9af44bfe14c1df9be1b74f0 |
+| `src/faithcheckai/integrations/__init__.py` | 4069b35b53d6bd3de518090bb4398893412cafebd6144c7fa33ab24ee90ae7cf |
+| `src/faithcheckai/integrations/langchain.py` | 50ec14ed888f1264fea934b971757c030f4f03accf9bfb6087e53429d339d419 |
+| `src/faithcheckai/integrations/llamaindex.py` | b3765e6febb37bec9ab3601f7c89c42a0167598bbb1783f7d8aeadfde7948c41 |
+| `src/faithcheckai/judge.py` | 927cb14f2c4fe901bcb2db871e04853407dbcafa9b29c0f3b5ecbdb8f992fbd5 |
+| `src/faithcheckai/nli.py` | 855dac6f03d8aaa2098bffb4c4c4d13d991ebae827ec9b1362e6bd0d86f99fa7 |
+| `tests/__init__.py` | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
+| `tests/conftest.py` | 3222c5f1a92ed193510fa40a4faae1937c0cfaac182f3cb24c1973207327e672 |
+| `tests/stub.py` | bd9e8ea8bdf3c55e6b5ab2626cf9948fd00afb7d4be7239487472c314f7fb53c |
+| `tests/test_claims.py` | b184cdfd015bac8d29b763341251bd87b0865219ec53c684857a215ab12b49db |
+| `tests/test_cli.py` | 201e87cf64a08051c10947d2cf1e49750805f154d78ced605e9f254c7a3c59ce |
+| `tests/test_consistency.py` | 8625bd450b420a995a6754978386d0adecd677f7ae01e2bb1dd10d2a7628c3ba |
+| `tests/test_examples_execute.py` | cb1e137ff13948c5f09e218e6bd6473d05409458c54b23f71ebf402744f37ee8 |
+| `tests/test_faithfulness.py` | f34c170e404201cd663abc67876c7cb0e4a63cd860f25209eac4c6fec16b7617 |
+| `tests/test_integrations.py` | 3ce2f927fc876e1a037fbe21e20bc8e984a494ce727b2ba6f3cbc6ffcdf8127b |
+| `tests/test_nli_backend.py` | ae85345b856aa2b1f6bf90efacd1b2573e00f62d12ea479af6a3143aad184bba |
+| `tests/test_release_properties.py` | 0f1ee81c8ea4ca41f2d7f0235dafd0da24658e585e33d415368bffdc898f7d29 |
 
-Three things are kept distinct in this manifest:
+## Not retained in this tree
 
-- **The tagged source**: the source state the release will be
-  built from. For this candidate, the validated tree has been
-  placed under git and tagged `v0.1.0`; the tagged commit
-  (1fedf2f959b0ee01f72fc2eab245ef7d2706e695) is the tagged source,
-  and its hash is recorded in the final release-asset manifest and
-  in the validation record.
-- **The final manifest**: a separate file,
-  FINAL-RELEASE-MANIFEST.md, generated against that commit after
-  the rebuild, recording that commit's hash in the manifest
-  itself. It is held in the release record and will be attached
-  to the GitHub release as a release asset alongside the wheel
-  and sdist, so a public reader can obtain the final manifest
-  from the release page and see which tagged commit it was
-  generated against. The manifest inside the tagged source tree
-  (this file) and the final release-asset manifest are two
-  different files: the final asset is authoritative for the
-  released artifact hashes and the commit linkage. The final
-  release-asset manifest records the test counts and environments
-  from validation of the rebuilt, tagged-commit artifacts.
-- **The distribution bytes**: the built wheel and sdist; their
-  SHA-256 hashes are recorded in the final release-asset manifest
-  and in the project's validation record.
+The following existed in the working tree at various points and
+are excluded from the manifest by design (build artifacts,
+caches, and scratch, regenerable or retained elsewhere):
 
-Release sequence: the validated tree is committed and tagged
-`v0.1.0`; the wheel and sdist are then rebuilt from that tagged
-commit and revalidated (test suite and `twine check`); the final
-manifest then records those rebuilt bytes and that commit. No
-bytes built before the commit are the released bytes.
-
-The tagged source exists for this candidate: the validated
-tree is committed and tagged `v0.1.0`. Under the release sequence
-above, the distribution artifacts are rebuilt from that tagged
-commit and revalidated (test suite and `twine check`), and the
-final release-asset manifest records those rebuilt bytes and
-the commit's hash. The per-file
-SHA-256 hashes below
-(paths relative to the repository root) identify the current
-files: every shipped source file matches the tagged commit
-exactly; VALIDATION.md and this manifest are regenerated
-after each rebuild, and both are excluded from the sdist, so
-the artifacts are unaffected by their regeneration:
-
-- `README.md`: `ba15a3b7fcca851570e6d825084039165bf36d8ad395a3fa1f3f2e3063303f73`
-- `VALIDATION.md`: `5ef590bb7f9fccc59b2ee07628d36d6cd35674a65d362a8ce54939b2350d44d4`
-- `pyproject.toml`: `40a38aaa6aec0220b0d88073f82a1cbff161cc2a5d093d81c32b447bcf627f82`
-- `CITATION.cff`: `dafa6d1032d2b2dc95db3171ba039f9eaae5edafe4a6082496c38638e3becf62`
-- `LICENSE`: `80852837f4055588aa376aeee796e637755158c4dd25c5bfa575d10be1aedecb`
-- `MANIFEST.in`: `993c0d683eb6aca4fb1c07c34db439f978a8aec14a04ba6dc43f8721ef2f53b1`
-- `.gitignore`: `3dbd6c77cc81661ca7de4fd04c34b94f1f4d70d89e3645bce60589492e9d51e7`
-- `src/faithcheck/__init__.py`: `d44b0f549d13a96e336449e2950cedf235db4e448a7fbc4db7687bdc30dcb167`
-- `src/faithcheck/claims.py`: `e02900798ebdfda2a6f86125f2fff526418ff7b8de120fc32c65d2ca8dfe70a3`
-- `src/faithcheck/cli.py`: `2bfe637b4fb56ba9d918bb81429d0d083bb4bd64141eb4cd9ff82ce61627993a`
-- `src/faithcheck/consistency.py`: `505df5f4bfb68c0dbf795be4e53c3fd243aac6622c4964429bd26cfdf4d57eac`
-- `src/faithcheck/faithfulness.py`: `ced10e16ac4ae450fdf276d9e85c22cd1edea889a40646a17e019131895973a1`
-- `src/faithcheck/nli.py`: `fa20ffb76e5086aad257a99f8e7abeaa089548902c6fbacc124f9e2805468fcf`
-- `src/faithcheck/integrations/__init__.py`: `0b887ca77a9951cc95b796c0d611eb3ca18b7169ea9fd6d544e2bced91172263`
-- `src/faithcheck/integrations/langchain.py`: `264f36287594735bfd804f25bd3f58706d523ef7ff2e54d8b12c8984a48f07f2`
-- `src/faithcheck/integrations/llamaindex.py`: `84b72c97570aaf430de49744ba582af7e7a79866a33cc1b57a4a87a50069551e`
-- `tests/__init__.py`: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
-- `tests/conftest.py`: `e1a046e4f21aa55c8a82c8aa848e27dd497b8ec9a207f9f0e5600d55ff70a87c`
-- `tests/stub.py`: `bd9e8ea8bdf3c55e6b5ab2626cf9948fd00afb7d4be7239487472c314f7fb53c`
-- `tests/test_claims.py`: `1d85531cc539db3ddee4866c7389816bb3c79d02bc775ad9b98ef2dec4bb9649`
-- `tests/test_cli.py`: `87841bf6018c8e8c635c66fcc194bfdd9eae438a9896d542a0daa8f0893301b3`
-- `tests/test_consistency.py`: `128fe35bb340caa2c4b9c65e8e36293cba3a48a8c89e751b69b46031bb9ef882`
-- `tests/test_faithfulness.py`: `c52d65126a5c44fb98cf23ab67ef67b586bca38617b6bfed4b8b496a0ac861ce`
-- `tests/test_integrations.py`: `4af2b8c2cdccd18dd15bfe93275d89dd8561f119838f5028e6105968a61e5992`
-- `benchmarks/long_input_probe.py`: `54e1660f41c3e399b793d8f485b5f8296d29893b01e5acd5dd2fa80ca4228754`
-- `benchmarks/ragtruth.py`: `3b4a804826c5dba7e81a45eea5570e57bb950d8951e1a02577895ff0421871cc`
-
-This file itself is not listed (a file cannot carry its own hash),
-and, like VALIDATION.md, it is not included in the sdist.
-VALIDATION.md's entry is the hash of the version of that file
-current when this manifest was last regenerated.
-
-## Model revision tested
-
-Default NLI model `cross-encoder/nli-deberta-v3-small`, Hugging
-Face revision `fa2804872c3b4bd748f38c0185cc85775361e735` (the
-revision served by Hugging Face and held in the local test cache
-on 2026-11-11).
-
-## Validation counts for this build
-
-Test suite run against the installed artifacts, Python 3.12.3
-(gated import-isolation runs, 2026-11-22; see VALIDATION.md):
-
-- Framework environment (llama-index-core, langsmith installed),
-  wheel: **29 passed**.
-- Base environment (no framework packages), wheel: **27 passed,
-  2 skipped** (the LlamaIndex-wrapper tests skip when
-  `llama-index-core` is not installed).
-- Base environment, sdist in a fresh environment: **27 passed,
-  2 skipped**.
-
-The artifacts rebuilt from the tagged commit are revalidated
-with the same suite before release; the counts from that
-revalidation are recorded in the final release-asset manifest.
-Full environments, commands, and results: VALIDATION.md.
-
-## Preservation at release (planned)
-
-Nothing is released yet; the preserved set will be split across two
-stores, exactly:
-
-- **GitHub release:** at release, the tagged source tree will be
-  published as a GitHub release; the built wheel and sdist, and the
-  final manifest, will be attached to that GitHub release as
-  release assets.
-- **Release record:** copies of the built wheel and sdist, plus a
-  copy of the final manifest, retained in the author's retained
-  release record, so the released bytes can be re-verified or
-  re-supplied from the record.
-
-The final release-asset manifest is the version regenerated against
-the tagged commit, recording that commit's hash in the manifest
-itself, and authoritative for the released artifact hashes and
-commit linkage (see Source state above).
-
-The source commit is the git commit of the validated tree tagged
-`v0.1.0` (see Source state above); its hash is recorded in the
-final release-asset manifest and in the validation record. The
-per-file hashes in this manifest identify the current files, as
-described there.
-
-Rebuild rule: the README is the shipped long description, so any
-README edit changes the artifact hashes. Any rebuild after
-validation, for that reason or any other, re-runs the test suite
-and `twine check` and regenerates this manifest before release. The
-artifacts retained at release will be the release build's wheel, the
-release build's sdist, and the final release-asset manifest
-(FINAL-RELEASE-MANIFEST.md).
+- `dist/` (the built artifacts live in the release record; the
+  November staging copies were superseded by this build)
+- `src/faithcheckai/__pycache__/`, `tests/__pycache__/`,
+  `benchmarks/__pycache__/`
+- `benchmarks/results/ragtruth-results.json`,
+  `benchmarks/results/ragtruth_test.parquet`
+- `.coverage`, `.hypothesis/`, `.mypy_cache/`,
+  `.pytest_cache/`, `.ruff_cache/`
+- `MANIFEST.md` (this file lists its own contents by describing
+  the tree; a file cannot carry its own final hash. The final
+  release asset manifest covers it.)

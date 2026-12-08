@@ -3,11 +3,11 @@
 NOT part of the test suite. Requires the NLI backend and the one-time
 model download (or a warm cache)::
 
-    pip install "faithcheck[nli]"
+    pip install "faithcheck-ai[nli]"
     python benchmarks/long_input_probe.py
 
 Background: ``NLIScorer`` configures no truncation, and neither does
-the transformers pipeline as faithcheck calls it, so a claim/context
+the transformers pipeline as faithcheck-ai calls it, so a claim/context
 pair longer than the model's maximum sequence length (512 tokens for
 the default model) is passed to the model whole rather than cut down.
 This probe makes that behavior reproducible. It shows token
@@ -138,7 +138,7 @@ def truncate_premise(tokenizer, premise: str, hypothesis: str, budget: int = MOD
 def main() -> None:
     from transformers import AutoTokenizer
 
-    from faithcheck.nli import DEFAULT_MODEL, NLIScorer
+    from faithcheckai.nli import DEFAULT_MODEL, NLIScorer
 
     tokenizer = AutoTokenizer.from_pretrained(DEFAULT_MODEL)
     scorer = NLIScorer()

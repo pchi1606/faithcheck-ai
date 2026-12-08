@@ -1,2 +1,2 @@
 """Optional framework integrations. Each submodule imports its framework
-lazily, so installing faithcheck never pulls in a framework."""
+lazily, so installing faithcheck-ai never pulls in a framework."""

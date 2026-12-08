@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "faithcheck"
+name = "faithcheck-ai"
 version = "0.1.0"
-description = "Screen LLM outputs for ungrounded claims: RAG faithfulness scoring and self-consistency checks"
+description = "Check LLM outputs for unsupported claims: scorer based NLI faithfulness scoring, self consistency checks, and an API backed LLM judge checker"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -33,13 +33,13 @@ llamaindex = ["llama-index-core>=0.11"]
 dev = ["pytest>=7"]
 
 [project.urls]
-Homepage = "https://github.com/pchi1606/faithcheck"
-Documentation = "https://github.com/pchi1606/faithcheck#readme"
-Repository = "https://github.com/pchi1606/faithcheck"
-"Bug Tracker" = "https://github.com/pchi1606/faithcheck/issues"
+Homepage = "https://github.com/pchi1606/faithcheck-ai"
+Documentation = "https://github.com/pchi1606/faithcheck-ai#readme"
+Repository = "https://github.com/pchi1606/faithcheck-ai"
+"Bug Tracker" = "https://github.com/pchi1606/faithcheck-ai/issues"
 
 [project.scripts]
-faithcheck = "faithcheck.cli:main"
+faithcheck-ai = "faithcheckai.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

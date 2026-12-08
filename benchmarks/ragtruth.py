@@ -1,4 +1,4 @@
-"""Response-level benchmark of faithcheck on RAGTruth (test split).
+"""Response-level benchmark of faithcheck-ai on RAGTruth (test split).
 
 INTERPRETATION CONTRACT — exactly what this script measures, as
 implemented below:
@@ -26,7 +26,7 @@ implemented below:
   equivalently, predicted faithful iff every claim verdict is
   ``supported``. A response yielding no claims (e.g. an empty output)
   has no non-supported claim, so it is predicted faithful; its
-  faithcheck score is ``None`` in that case, recorded as null in the
+  package score is ``None`` in that case, recorded as null in the
   per-item output, and the response is counted in the results under
   ``empty_responses``.
 - Sampling: stratified by gold label, fixed seed 42 — positives and
@@ -59,7 +59,7 @@ of state-of-the-art detection. For reference, a task-trained
 detector (LettuceDetect, arXiv:2502.17125) reports F1 79.22 on
 RAGTruth.
 
-Usage: pip install "faithcheck[nli]" pyarrow && python benchmarks/ragtruth.py
+Usage: pip install "faithcheck-ai[nli]" pyarrow && python benchmarks/ragtruth.py
 Writes benchmarks/results/ragtruth-results.json.
 """
 from __future__ import annotations
@@ -95,8 +95,8 @@ def load_rows() -> list[dict]:
 
 
 def main() -> None:
-    from faithcheck import check_faithfulness
-    from faithcheck.nli import NLIScorer
+    from faithcheckai import check_faithfulness
+    from faithcheckai.nli import NLIScorer
 
     rows = load_rows()
     pos = [r for r in rows if r["gold_hallucinated"]]
@@ -155,7 +155,7 @@ def main() -> None:
         "errors": errors,
         "empty_responses": empty,
         "seed": SEED,
-        "model": "cross-encoder/nli-deberta-v3-small (faithcheck default)",
+        "model": "cross-encoder/nli-deberta-v3-small (package default)",
         "confusion": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
         "accuracy": round(acc, 4),
         "balanced_accuracy": round((tpr + tnr) / 2, 4),

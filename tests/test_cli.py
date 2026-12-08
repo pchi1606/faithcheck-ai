@@ -1,13 +1,13 @@
-"""CLI pins for the faithfulness no-claims contract.
+"""CLI pins for the faithfulness no claims contract.
 
 An empty answer yields no claims, so there is no fraction to report:
 the text output must print the "no claims to check" line (no number),
-and --json must emit "score": null — never 0% / 0.0.
+and --json must emit "score": null, never 0% / 0.0.
 """
 import json
 
-import faithcheck.nli as nli_module
-from faithcheck.cli import main
+import faithcheckai.nli as nli_module
+from faithcheckai.cli import main
 
 
 class _FakeNLIScorer:

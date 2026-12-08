@@ -1,4 +1,4 @@
-from faithcheck.faithfulness import check_faithfulness
+from faithcheckai.faithfulness import check_faithfulness
 from .stub import StubScorer
 
 CTX = "The Eiffel Tower stands in Paris and opened in 1889."
@@ -124,7 +124,7 @@ def test_zero_entailment_tie_first_context_wins():
 
 
 def test_model_kwarg_selects_nli_model(monkeypatch):
-    import faithcheck.nli as nli_module
+    import faithcheckai.nli as nli_module
 
     seen = {}
 

@@ -1,6 +1,6 @@
 import pytest
 
-from faithcheck.consistency import self_consistency
+from faithcheckai.consistency import self_consistency
 from .stub import StubScorer
 
 
@@ -53,7 +53,7 @@ def test_two_samples_score_is_a_measured_float():
     )
     report = self_consistency(lambda: next(answers), n=2, scorer=scorer)
     assert isinstance(report.score, float)
-    assert report.score == 0.375  # mean of the two ordered-pair entailments
+    assert report.score == 0.375  # mean of the two ordered pair entailments
     assert report.pair_count == 2  # 2 * 1 ordered pairs
     assert report.has_comparisons is True
 

@@ -2,8 +2,8 @@
 
 ``make_faithfulness_evaluator`` returns a ``BaseEvaluator`` from
 llama-index-core whose ``evaluate`` maps (response, contexts) onto
-faithcheck's report: score = fraction of supported claims, passing =
-score >= threshold, feedback = the human-readable summary. If the
+faithcheck-ai's report: score = fraction of supported claims,
+passing = score >= threshold, feedback = the summary text. If the
 response yields no claims, there is no fraction to report: the
 result's ``score`` is ``None`` (passed through, never coerced to a
 number) and ``passing`` is ``False``. llama-index-core is imported
@@ -15,6 +15,14 @@ from ..faithfulness import check_faithfulness
 
 
 def make_faithfulness_evaluator(scorer=None, threshold: float = 1.0):
+    """Build a LlamaIndex evaluator backed by the faithfulness check.
+
+    Returns a ``BaseEvaluator`` whose ``evaluate`` runs
+    ``check_faithfulness`` with the given ``scorer`` and reports
+    the score, a passing flag (the score reaches ``threshold``),
+    and the report summary as feedback. Raises ImportError when
+    llama-index-core is not installed.
+    """
     try:
         from llama_index.core.evaluation import BaseEvaluator, EvaluationResult
     except ImportError as exc:
@@ -23,22 +31,27 @@ def make_faithfulness_evaluator(scorer=None, threshold: float = 1.0):
             "pip install llama-index-core"
         ) from exc
 
-    class FaithcheckFaithfulnessEvaluator(BaseEvaluator):
-        """LlamaIndex evaluator backed by faithcheck."""
+    class FaithcheckaiFaithfulnessEvaluator(BaseEvaluator):
+        """LlamaIndex evaluator backed by faithcheck-ai."""
 
         def __init__(self):
+            """Create the evaluator (the factory supplies the scorer
+            and threshold through the closure)."""
             super().__init__()
 
-        # BaseEvaluator's prompt mixin: faithcheck uses no prompts.
+        # BaseEvaluator's prompt mixin: faithcheck-ai uses no prompts.
         def _get_prompts(self):
+            """Return no prompts: this evaluator uses none."""
             return {}
 
         def _update_prompts(self, prompts_dict) -> None:
+            """Accept and ignore prompt updates (none are used)."""
             return None
 
         @classmethod
         def class_name(cls) -> str:
-            return "FaithcheckFaithfulnessEvaluator"
+            """Return the evaluator's registered class name."""
+            return "FaithcheckaiFaithfulnessEvaluator"
 
         async def aevaluate(
             self,
@@ -48,6 +61,8 @@ def make_faithfulness_evaluator(scorer=None, threshold: float = 1.0):
             reference: str | None = None,
             **kwargs,
         ) -> EvaluationResult:
+            """Asynchronous form of evaluate: runs it and returns
+            its EvaluationResult."""
             return self.evaluate(
                 query=query, response=response, contexts=contexts, reference=reference
             )
@@ -60,6 +75,14 @@ def make_faithfulness_evaluator(scorer=None, threshold: float = 1.0):
             reference: str | None = None,
             **kwargs,
         ) -> EvaluationResult:
+            """Evaluate one response against its contexts.
+
+            Returns an EvaluationResult carrying the faithfulness
+            score (``None`` when the response yields no claims), the
+            passing flag (score present and at or above the
+            factory's threshold), and the report summary as
+            feedback.
+            """
             report = check_faithfulness(response or "", contexts or [], scorer=scorer)
             score = report.score  # None when the response yields no claims
             return EvaluationResult(
@@ -71,4 +94,4 @@ def make_faithfulness_evaluator(scorer=None, threshold: float = 1.0):
                 score=score,
             )
 
-    return FaithcheckFaithfulnessEvaluator()
+    return FaithcheckaiFaithfulnessEvaluator()
