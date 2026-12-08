@@ -670,3 +670,7 @@ The faithcheck-ai package is MIT licensed: see [LICENSE](LICENSE). The
 default NLI model, `cross-encoder/nli-deberta-v3-small`, is a separate
 artifact under the Apache License 2.0 (per its Hugging Face model card);
 any other model you plug in carries its own license.
+
+## Releasing
+
+Releases are published from GitHub with trusted publishing. Each release carries provenance attestations that link the published files back to the source and the build. The next version will be the first release published this way.
