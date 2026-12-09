@@ -8,7 +8,7 @@ API backed LLM judge lives in :mod:`faithcheckai.judge`.
 from .faithfulness import check_faithfulness, FaithfulnessReport, ClaimResult
 from .consistency import self_consistency, ConsistencyReport
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "check_faithfulness",
