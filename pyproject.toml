@@ -4,12 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "faithcheck-ai"
-version = "0.1.1"
+version = "0.1.2"
 description = "Check LLM outputs for unsupported claims: scorer based NLI faithfulness scoring, self consistency checks, and an API backed LLM judge checker"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Prabhu Rangaraju" }]
 keywords = ["llm", "hallucination", "rag", "faithfulness", "nlp", "evaluation"]
 classifiers = [
     "Development Status :: 4 - Beta",
